@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caza Design — Your Dedicated Interior Partner</title>
+<meta name="description" content="Caza Design is an interior design studio crafting residential and commercial spaces — from first sketch to final handover.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ START-UP FADE (no brand splash) ============ -->
+<div class="loader" aria-hidden="true"></div>
+
+<!-- ============ CHROME ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em></em></span></div>
+
+<header class="nav">
+  <a href="#top" class="nav__brand" aria-label="Caza Design home">
+    <img src="assets/img/logo.png" alt="Caza Design">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#imagine">About</a>
+    <a href="#services">Services</a>
+    <a href="#materials">Explore</a>
+    <a href="#transform">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="Talk">Start a project</a>
+  <button type="button" class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <a href="#imagine">About</a>
+  <a href="#services">Services</a>
+  <a href="#materials">Explore</a>
+  <a href="#transform">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+<!-- ============ 1. HERO : 40-second scroll-built room → brand reveal ============
+     Photo-layer scene + timeline live in js/hero-scene.js (images in assets/hero/). Change the scroll length with --h. -->
+<section class="pin hero" data-pin="hero" style="--h:2620vh">
+  <div class="stage">
+    <div class="h2" id="heroScene"></div>
+  </div>
+</section>
+
+<!-- ============ 2. SKETCH → REALITY ============ -->
+<section class="pin sketch" id="imagine" data-pin="sketch" style="--h:420vh">
+  <div class="stage split">
+    <div class="split__text">
+      <p class="eyebrow">01 — Imagine</p>
+      <h2 class="title" data-split>Every great room<br>begins as a <em>line.</em></h2>
+      <ol class="steps" data-steps>
+        <li><b>An empty canvas</b><span>We walk your space and listen — to light, to scale, to how you live.</span></li>
+        <li><b>Lines of intent</b><span>Hand-drawn studies place every piece before anything is bought.</span></li>
+        <li><b>Form &amp; function</b><span>Layouts are refined until flow, storage and comfort agree.</span></li>
+        <li><b>A home, realised</b><span>Texture, art and warmth arrive. The sketch becomes your room.</span></li>
+      </ol>
+    </div>
+    <div class="split__media">
+      <div class="frame" style="--ar:.674">
+        <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+        <canvas data-seq="assets/seq/sketch" data-count="126"></canvas>
+        <div class="frame__meter"><span></span></div>
+      </div>
+      <div class="bignum" aria-hidden="true"><span data-bignum>01</span><small>/04</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BEFORE / AFTER ============ -->
+<section class="pin ba" id="transform" data-pin="ba" style="--h:280vh">
+  <div class="stage split split--rev">
+    <div class="split__text">
+      <p class="eyebrow">02 — Transform</p>
+      <h2 class="title" data-split>From bare brick<br>to <em>belonging.</em></h2>
+      <p class="lede">Same four walls. Same ceiling. A completely different feeling. Scroll — or flip the switch — to see what a considered plan does to a room.</p>
+      <div class="ba__legend"><span data-ba-before class="on">Before</span><i></i><span data-ba-after>After</span></div>
+    </div>
+    <div class="split__media">
+      <div class="frame ba__frame" style="--ar:.6456" data-cursor="Drag">
+        <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+        <img class="ba__img ba__img--before" src="assets/img/before.jpg" alt="Room before: bare brick wall and concrete floor">
+        <img class="ba__img ba__img--after" src="assets/img/after.jpg" alt="Room after: grey walls, timber shelving, sectional sofa and pendant lights">
+        <div class="ba__divider"><span></span></div>
+        <button class="toggle" type="button" aria-pressed="false" aria-label="Show after">
+          <span class="toggle__label" data-toggle-label>Before</span>
+          <span class="toggle__track"><span class="toggle__knob"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. UNBOX : brief → blueprint → 3D → reality ============ -->
+<section class="pin unbox" data-pin="unbox" style="--h:380vh">
+  <div class="stage">
+    <div class="unbox__head">
+      <p class="eyebrow">03 — Deliver</p>
+      <h2 class="title" data-split>Your whole project,<br><em>out of one box.</em></h2>
+    </div>
+    <div class="unbox__media">
+      <div class="frame" style="--ar:.643">
+        <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+        <canvas data-seq="assets/seq/unbox" data-count="53"></canvas>
+      </div>
+    </div>
+    <ol class="timeline" data-steps>
+      <li><b>Brief</b><span>Budget, style and timeline in one place.</span></li>
+      <li><b>Blueprint</b><span>Drawings, elevations and specifications.</span></li>
+      <li><b>3D Visualisation</b><span>Walk the room before it exists.</span></li>
+      <li><b>Handover</b><span>Built, styled and ready to live in.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 5. MATERIALS : stacked windows ============ -->
+<section class="pin materials" id="materials" data-pin="materials" style="--h:460vh">
+  <div class="stage">
+    <div class="materials__bg"><img src="assets/img/onyx.jpg" alt=""></div>
+    <div class="materials__info">
+      <p class="eyebrow">04 — Materials</p>
+      <p class="materials__count"><span data-mat-i>01</span> / 05</p>
+      <h3 class="materials__name" data-mat-name>Calacatta Gold</h3>
+      <p class="materials__desc" data-mat-desc>Ivory marble with warm golden veining — calm, bright and quietly luxurious.</p>
+    </div>
+    <div class="stack" data-stack>
+      <article class="win" data-name="Calacatta Gold" data-desc="Ivory marble with warm golden veining — calm, bright and quietly luxurious.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/calacatta-gold</span></div>
+        <img src="assets/img/card1.jpg" alt="Living room with a Calacatta Gold marble feature wall">
+      </article>
+      <article class="win" data-name="Onice Avorio" data-desc="Translucent ivory onyx that glows under light — a statement wall in its own right.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/onice-avorio</span></div>
+        <img src="assets/img/card2.jpg" alt="Lounge with an ivory onyx wall and ring chandelier">
+      </article>
+      <article class="win" data-name="Emperador Dark" data-desc="Deep chocolate marble with fine white veins, paired with fluted timber and soft linen.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/emperador-dark</span></div>
+        <img src="assets/img/card3.jpg" alt="Living room with an Emperador Dark marble wall">
+      </article>
+      <article class="win" data-name="Nero Portoro" data-desc="Black marble struck with gold — dramatic, rare and made for evening light.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/nero-portoro</span></div>
+        <img src="assets/img/card4.jpg" alt="Living room with a black and gold Nero Portoro marble wall">
+      </article>
+      <article class="win" data-name="Marrone Imperiale" data-desc="A grounding brown stone that lets charcoal upholstery and brass details shine.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/marrone-imperiale</span></div>
+        <img src="assets/img/card5.jpg" alt="Lounge with a dark marble wall and charcoal sectional">
+      </article>
+    </div>
+    <div class="materials__finale">
+      <h2 class="display">Materials<br>with a <em>soul.</em></h2>
+      <p>Stone, timber, metal and fabric — sourced, sampled and specified by us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PALETTE ============ -->
+<section class="pin palette" data-pin="palette" style="--h:380vh">
+  <div class="stage split">
+    <div class="split__text">
+      <p class="eyebrow">05 — Palette</p>
+      <h2 class="title" data-split>One room.<br><em>Six moods.</em></h2>
+      <p class="lede">Colour changes everything. We test palettes on your actual space before a single wall is painted.</p>
+      <h3 class="palette__name" data-mood-name>Olive Classic</h3>
+      <ul class="swatches" data-swatches>
+        <li><button type="button" style="--a:#3f4630;--b:#e8e2d6;--c:#c9a45c" aria-label="Olive Classic"></button></li>
+        <li><button type="button" style="--a:#d8a536;--b:#f1ece3;--c:#8d6a4f" aria-label="Sunlit Oak"></button></li>
+        <li><button type="button" style="--a:#a9c0b3;--b:#efeae1;--c:#3f4630" aria-label="Sage Retreat"></button></li>
+        <li><button type="button" style="--a:#c9caa2;--b:#efeae1;--c:#3f4630" aria-label="Pistachio Calm"></button></li>
+        <li><button type="button" style="--a:#6e8fae;--b:#ece6dc;--c:#9a7a62" aria-label="Coastal Blue"></button></li>
+        <li><button type="button" style="--a:#e0b443;--b:#e7dfd4;--c:#b88c6c" aria-label="Golden Hour"></button></li>
+      </ul>
+    </div>
+    <div class="split__media">
+      <div class="frame palette__frame" style="--ar:.656">
+        <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+        <img src="assets/img/m1.jpg" alt="Living room in an olive palette">
+        <img src="assets/img/m2.jpg" alt="Living room with mustard accents and oak floor">
+        <img src="assets/img/m3.jpg" alt="Living room with sage green walls">
+        <img src="assets/img/m4.jpg" alt="Living room with pistachio walls">
+        <img src="assets/img/m5.jpg" alt="Living room with blue upholstery">
+        <img src="assets/img/m6.jpg" alt="Living room with golden yellow accents">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. FLOAT : every piece finds its place ============ -->
+<section class="pin float" data-pin="float" style="--h:360vh">
+  <div class="stage">
+    <div class="float__ghost" aria-hidden="true"><span>Every piece</span><span>in its place</span></div>
+    <div class="frame float__frame" style="--ar:.53">
+      <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+      <canvas data-seq="assets/seq/float" data-count="137"></canvas>
+    </div>
+    <div class="float__copy">
+      <p class="eyebrow">06 — Curate</p>
+      <h2 class="title" data-split>Every piece<br>finds its <em>place.</em></h2>
+      <p class="lede">Furniture, lighting, art and objects — chosen and positioned with intent, so nothing feels like an afterthought.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" data-marquee>
+    <span>Residential</span><i></i><span>Commercial</span><i></i><span>Turnkey</span><i></i><span>Modular Kitchens</span><i></i><span>Bespoke Furniture</span><i></i><span>3D Visualisation</span><i></i>
+  </div>
+</div>
+
+<!-- ============ 8. SERVICES : horizontal ============ -->
+<section class="pin services" id="services" data-pin="services" style="--h:320vh">
+  <div class="stage">
+    <div class="services__head">
+      <p class="eyebrow">What we do</p>
+      <h2 class="title" data-split>Design, end <em>to end.</em></h2>
+    </div>
+    <div class="services__track" data-htrack>
+      <article class="svc" data-cursor="View"><span class="svc__n">01</span><div class="svc__img"><img src="assets/img/living.jpg" alt="" loading="lazy"></div><h3>Residential Interiors</h3><p>Apartments, villas and homes designed around the way you actually live.</p></article>
+      <article class="svc" data-cursor="View"><span class="svc__n">02</span><div class="svc__img"><img src="assets/img/card3.jpg" alt="" loading="lazy"></div><h3>Commercial Spaces</h3><p>Offices, retail and hospitality interiors that carry your brand into the room.</p></article>
+      <article class="svc" data-cursor="View"><span class="svc__n">03</span><div class="svc__img"><img src="assets/img/bath.jpg" alt="" loading="lazy"></div><h3>Kitchens &amp; Baths</h3><p>Modular kitchens, vanities and wet areas — precise, durable, beautiful.</p></article>
+      <article class="svc" data-cursor="View"><span class="svc__n">04</span><div class="svc__img"><img src="assets/img/mono.jpg" alt="" loading="lazy"></div><h3>Bespoke Furniture</h3><p>Wardrobes, storage and statement pieces made to measure for your space.</p></article>
+      <article class="svc" data-cursor="View"><span class="svc__n">05</span><div class="svc__img"><img src="assets/img/m5.jpg" alt="" loading="lazy"></div><h3>3D Visualisation</h3><p>Photoreal renders and walkthroughs so every decision is made with confidence.</p></article>
+      <article class="svc" data-cursor="View"><span class="svc__n">06</span><div class="svc__img"><img src="assets/img/card1.jpg" alt="" loading="lazy"></div><h3>Turnkey Execution</h3><p>One team from concept to handover — civil, carpentry, lighting and styling.</p></article>
+    </div>
+    <div class="services__bar"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ 9. CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact__mark" aria-hidden="true">
+    <span class="fl fl1"></span><span class="fl fl2"></span><span class="fl fl3"></span>
+  </div>
+  <div class="contact__inner">
+    <div class="contact__lead">
+      <p class="eyebrow" data-reveal>Let's begin</p>
+      <h2 class="display" data-split>Let's design<br>your <em>space.</em></h2>
+      <p class="lede" data-reveal>Tell us a little about your project. We'll come back within one working day with next steps.</p>
+      <!-- TODO: replace with Caza Design's real contact details -->
+      <ul class="contact__details" data-reveal>
+        <li><span>Email</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li><span>Phone</span><a href="tel:+000000000000">+00 0000 000 000</a></li>
+        <li><span>Studio</span>Studio address goes here</li>
+      </ul>
+    </div>
+    <!-- Front-end only: connect this form to your backend / form service in js/main.js (see "contact form") -->
+    <form class="form" data-reveal novalidate>
+      <label><span>Your name</span><input name="name" required autocomplete="name"></label>
+      <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="form__full"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <fieldset class="form__full chips">
+        <legend>Project type</legend>
+        <label><input type="radio" name="type" value="Home" checked><span>Home</span></label>
+        <label><input type="radio" name="type" value="Office"><span>Office</span></label>
+        <label><input type="radio" name="type" value="Retail / Hospitality"><span>Retail / Hospitality</span></label>
+        <label><input type="radio" name="type" value="Single room"><span>Single room</span></label>
+      </fieldset>
+      <label class="form__full"><span>Tell us about the space</span><textarea name="message" rows="3"></textarea></label>
+      <button class="btn btn--solid form__full" type="submit" data-cursor="Send">Send enquiry <i>→</i></button>
+      <p class="form__done" role="status" hidden>Thank you — we'll be in touch shortly.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <img src="assets/img/logo.png" alt="Caza Design — Your Dedicated Interior Partner" class="footer__logo">
+  <div class="footer__row">
+    <p>© <span data-year></span> Caza Design. All rights reserved.</p>
+    <nav><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></nav>
+    <a href="#top" class="footer__top" data-cursor="Top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="js/hero-scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
