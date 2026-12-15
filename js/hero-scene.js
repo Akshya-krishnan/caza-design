@@ -86,11 +86,11 @@
   /* ---------- camera keys: [t, centreX, centreY, zoom, fit] (image px; zoom 1 = fill the screen) ---------- */
   const KEYS = [
     [0,    1360,  800, 1.0,  .4],   // empty room, the box is about to drop
-    [2.6,  1360,  940, 1.1,  .4],   // follow the fall
-    [4.4,  1360,  990, 1.22, .35],  // close on the box as it opens — from here one continuous camera journey takes over (ROOM_CAM)
+    [2.6,  1360,  900, 1.04, .4],   // follow the fall
+    [4.4,  1360,  930, 1.08, .35],  // close on the box as it opens — from here one continuous camera journey takes over (ROOM_CAM)
     [30.0, 1360,  820, 1.0,  0],    // the assembled room: the camera holds still while the finished photo fades in
-    [32.2, 1360,  430, 1.3,  .3],   // look up: the chandelier comes down
-    [33.9, 1360,  640, 1.1,  .8],
+    [32.2, 1360,  560, 1.12, .3],   // look up: the chandelier comes down
+    [33.9, 1360,  700, 1.04, .8],
     [34.8, 1360,  765, 1.0,  1],    // the full look — straight, whole room
     [40,   1360,  765, 1.0,  1],
   ];
@@ -112,7 +112,7 @@
   const NO_SHADOW = ['rug', 'wall-art', 'tv', 'tv-unit', 'orchid'];
   const pieceTag = ([n, x, y, w, h]) =>
     (NO_SHADOW.includes(n) ? '' : `<i class="hr__shadow" data-s="${n}" style="left:${x + w * .08}px;top:${y + h - Math.max(26, w * .07)}px;width:${w * .84}px;height:${Math.max(40, w * .14)}px"></i>`) +
-    `<img class="hr__piece" data-p="${n}" src="${DIR}${n}.webp" alt="" draggable="false" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
+    `<img class="hr__piece" data-p="${n}" src="${DIR}${n}.webp?v=2" alt="" draggable="false" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
   // the rug lies UNDER the box (it is unrolled first, from beneath it); everything else is drawn above
   const rugHTML = pieceTag(PIECES.find(p => p[0] === 'rug'));
   const pieceHTML = PIECES.filter(p => p[0] !== 'rug').map(pieceTag).join('');
@@ -357,7 +357,7 @@
   const PATH = [4.9, 29.6];                 // camera travel (seconds); the room view blends in/out around it (ROOM_CAM)
   const SHOT_EVEN = 0.8;                    // 0 = time by distance only; higher = every shot gets more equal time
   const RAMP = 1.2;                         // ease-in / ease-out at the two ends of the journey
-  const INTERIOR_SHOTS = [[760, 760, 1.25], [1360, 330, 1.3], [1360, 720, 1.2]];   // [centre x, centre y, zoom × room view]
+  const INTERIOR_SHOTS = [[900, 760, 1.1], [1360, 520, 1.12], [1360, 740, 1.08]];   // wide: the whole room stays in view   // [centre x, centre y, zoom × room view]
   let SAMP = [], PV = 1, PD = 1;
   const keep = (cx, cy, S) => {             // a framing that stays inside the photo
     const hw = L.vw / 2 / S, hh = L.vh / 2 / S;
@@ -380,12 +380,12 @@
   };
   const buildShots = () => {
     const vw = L.vw, vh = L.vh, gS = L.portrait ? Math.max(L.gS, L.cover * .72) : L.gS;   // phones: never pull back to a tiny room
-    const pts = [keep(CUBE.x, 1120, gS * 1.15)];                                 // start on the opened box
+    const pts = [keep(CUBE.x, 1000, gS * 1.06)];                                 // start on the opened box
     // the interiors, in order: the walnut wall, the ceiling, the window (curtains)
     INTERIOR_SHOTS.forEach(([cx, cy, k]) => pts.push(keep(cx, cy, gS * k)));
     ORDER.forEach(n => {
       const [, x, y, w, h] = PIECES.find(p => p[0] === n);
-      const S = clamp(Math.min(vh * .4 / h, vw * .42 / w), gS, gS * 1.6);       // a gentle close-up: the piece with plenty of room around it
+      const S = clamp(Math.min(vh * .62 / h, vw * .6 / w), gS, gS * 1.18);   // wide view: only a light push-in towards each piece       // a gentle close-up: the piece with plenty of room around it
       pts.push(keep(x + w / 2, y + h / 2, S));
     });
     pts.push(keep(L.gcx, L.gcy, gS));                                            // pull back: the whole room, every piece home
