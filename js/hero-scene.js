@@ -71,11 +71,12 @@
     back: [664, 2062], beamY: [288, 338], curtY: [300, 1106], curtL: 1046, curtR: 1678,
   };
   const MARKS = [10.3, 11.1];                 // the dotted outlines appear on the floor and walls
-  const ROOM_CAM = [4.4, 5.2, 30.0, 31.8];  // blend into / out of the follow-camera while the pieces find their places
+  const ROOM_CAM = [-1, 0, 30.0, 31.8];    // the follow-camera runs from the very start: interiors → box → furniture  // blend into / out of the follow-camera while the pieces find their places
   const FINAL = [29.2, 30.6];               // crossfade to the finished photograph
   const CEIL = {
     quad: [[644, 300], [2070, 300], [2520, 0], [200, 0]],   // (u,v) = (0,0) (1,0) (1,1) (0,1) in photo pixels
     panel: [.28, .72, .1, 1.45],                            // u0 u1 v0 v1 of the slat panel (between the track lights)
+    sides: [[0, .235], [.765, 1]],                          // u ranges of the side panels (left and right of the centre panel)
     cove: .025,                                             // LED gap around the panel (in u/v)
     reveal: [7.2, 8.6],                                     // slats sweep in (right after the wood wall)
     led: [8.5, 9.2],                                        // LED cove switches on
@@ -86,11 +87,11 @@
   /* ---------- camera keys: [t, centreX, centreY, zoom, fit] (image px; zoom 1 = fill the screen) ---------- */
   const KEYS = [
     [0,    1360,  800, 1.0,  .4],   // empty room, the box is about to drop
-    [2.6,  1360,  900, 1.04, .4],   // follow the fall
-    [4.4,  1360,  930, 1.08, .35],  // close on the box as it opens — from here one continuous camera journey takes over (ROOM_CAM)
+    [2.6,  1360,  900, 1.0,  .4],   // follow the fall
+    [4.4,  1360,  930, 1.0,  .35],  // close on the box as it opens — from here one continuous camera journey takes over (ROOM_CAM)
     [30.0, 1360,  820, 1.0,  0],    // the assembled room: the camera holds still while the finished photo fades in
-    [32.2, 1360,  560, 1.12, .3],   // look up: the chandelier comes down
-    [33.9, 1360,  700, 1.04, .8],
+    [32.2, 1360,  560, 1.0,  .3],   // look up: the chandelier comes down
+    [33.9, 1360,  700, 1.0,  .8],
     [34.8, 1360,  765, 1.0,  1],    // the full look — straight, whole room
     [40,   1360,  765, 1.0,  1],
   ];
@@ -122,12 +123,12 @@
   root.innerHTML = `
   <div class="hr__backdrop" aria-hidden="true"></div>
   <div class="hr__world" aria-hidden="true">
-    <img class="hr__room" src="${DIR}room-bare.webp" alt="" draggable="false">
-    <img class="hr__room hr__mk" data-mk="wall" src="${DIR}room-empty.webp" alt="" draggable="false">
-    <img class="hr__room hr__mk" data-mk="beam" src="${DIR}room-empty.webp" alt="" draggable="false">
-    <img class="hr__room hr__mk" data-mk="curtL" src="${DIR}room-empty.webp" alt="" draggable="false">
-    <img class="hr__room hr__mk" data-mk="curtR" src="${DIR}room-empty.webp" alt="" draggable="false">
-    <img class="hr__room hr__mk" data-mk="full" src="${DIR}room-empty.webp" alt="" draggable="false">
+    <img class="hr__room" src="${DIR}room-bare.webp?v=3" alt="" draggable="false">
+    <img class="hr__room hr__mk" data-mk="wall" src="${DIR}room-empty.webp?v=3" alt="" draggable="false">
+    <img class="hr__room hr__mk" data-mk="beam" src="${DIR}room-empty.webp?v=3" alt="" draggable="false">
+    <img class="hr__room hr__mk" data-mk="curtL" src="${DIR}room-empty.webp?v=3" alt="" draggable="false">
+    <img class="hr__room hr__mk" data-mk="curtR" src="${DIR}room-empty.webp?v=3" alt="" draggable="false">
+    <img class="hr__room hr__mk" data-mk="full" src="${DIR}room-empty.webp?v=3" alt="" draggable="false">
     <i class="hr__bs hr__bs--ao" style="left:880px;top:1150px;width:960px;height:380px"></i>
     <i class="hr__bs hr__bs--cast" style="left:1050px;top:1300px;width:600px;height:190px"></i>
     <i class="hr__bs hr__bs--contact" style="left:1085px;top:1262px;width:540px;height:140px"></i>
@@ -143,8 +144,9 @@
       </div>
     </div>
     ${pieceHTML}
-    <img class="hr__room hr__final" src="${DIR}room-final.webp" alt="" draggable="false">
+    <img class="hr__room hr__final" src="${DIR}room-final.webp?v=3" alt="" draggable="false">
     <div class="hr__ceil" style="width:${W}px;height:${H}px">
+      <i class="hr__side"></i><i class="hr__side"></i>
       <i class="hr__slats"></i>
       <i class="hr__night" style="background:radial-gradient(ellipse 34% 42% at ${CHAND.glowX / W * 100}% ${(CHAND.glowY + 60) / H * 100}%,rgba(10,7,4,.05),rgba(10,7,4,.5) 55%,rgba(8,6,4,.8))"></i>
       <i class="hr__cove"></i>
@@ -177,6 +179,7 @@
   const scene = q('.hr__scene'), cube = q('.hr__cube'), lid = q('.hr__lid'), fshadow = q('.hr__bs--contact'), cshadow = q('.hr__bs--cast'), ao = q('.hr__bs--ao');
   const walls = qa('.hr__wall');
   const mk = {}; qa('[data-mk]').forEach(el => { mk[el.dataset.mk] = el; });
+  const sides = qa('.hr__side');
   const ceil = q('.hr__ceil'), cove = q('.hr__cove'), slats = q('.hr__slats'), night = q('.hr__night');
   const chand = q('.hr__chand'), chandOn = q('.hr__chand-on'), glow = q('.hr__glow');
   const world = q('.hr__world'), finalImg = q('.hr__final'), light = q('.hr__light'), shadeEl = q('.h3__shade');
@@ -214,6 +217,11 @@
   {
     const [u0, u1, v0, v1] = CEIL.panel, g = CEIL.cove;
     fitCeil(slats, u0, u1, v0, v1);
+    CEIL.sides.forEach(([a, b], i) => {
+      fitCeil(sides[i], a, b, 0, v1);
+      // same slat spacing as the centre panel (each panel is a 1000×1000 box stretched over its own part of the ceiling)
+      sides[i].style.backgroundSize = `100% 100%,${f2(72 * (u1 - u0) / (b - a))}px ${f2(150 * (v1 - v0) / v1)}px`;
+    });
     fitCeil(cove, u0 - g, u1 + g, v0 - g, v1);
     const bx = g / (u1 - u0 + 2 * g) * 1000, by = g / (v1 - v0 + g) * 1000;
     cove.style.borderWidth = `0 ${bx.toFixed(1)}px ${by.toFixed(1)}px`;
@@ -354,10 +362,12 @@
      start and out at the very end — so it never rushes on a long pan or crawls on a short hop. The pieces are
      timed to the camera: each one comes out of the box so that it touches down as the camera arrives at its spot.
      Built per screen size in layout(). */
-  const PATH = [4.9, 29.6];                 // camera travel (seconds); the room view blends in/out around it (ROOM_CAM)
+  const PATH = [0.6, 29.6];                 // camera travel (seconds); the room view blends in/out around it (ROOM_CAM)
   const SHOT_EVEN = 0.8;                    // 0 = time by distance only; higher = every shot gets more equal time
+  const ROLL = { k: 2.2, max: .75 };          // action-movie camera: a slight banking tilt on fast pans (degrees)
+  const PUNCH = { amt: .02, len: .8 };        // …and a quick push-in when the box hits the floor
   const RAMP = 1.2;                         // ease-in / ease-out at the two ends of the journey
-  const INTERIOR_SHOTS = [[900, 760, 1.1], [1360, 520, 1.12], [1360, 740, 1.08]];   // wide: the whole room stays in view   // [centre x, centre y, zoom × room view]
+  const INTERIOR_SHOTS = [[900, 760, 1], [1360, 0, 1], [1360, 740, 1]];   // the ceiling shot looks up: top edge of the photo, closer in   // wide: the whole room stays in view   // [centre x, centre y, zoom × room view]
   let SAMP = [], PV = 1, PD = 1;
   const keep = (cx, cy, S) => {             // a framing that stays inside the photo
     const hw = L.vw / 2 / S, hh = L.vh / 2 / S;
@@ -380,12 +390,17 @@
   };
   const buildShots = () => {
     const vw = L.vw, vh = L.vh, gS = L.portrait ? Math.max(L.gS, L.cover * .72) : L.gS;   // phones: never pull back to a tiny room
-    const pts = [keep(CUBE.x, 1000, gS * 1.06)];                                 // start on the opened box
-    // the interiors, in order: the walnut wall, the ceiling, the window (curtains)
-    INTERIOR_SHOTS.forEach(([cx, cy, k]) => pts.push(keep(cx, cy, gS * k)));
+    // ORDER OF THE STORY: the bare room → the walnut wall and the ceiling → the box drops and opens →
+    // the curtains and then the furniture are assembled, piece by piece → the whole room
+    const ish = ([cx, cy, k]) => keep(cx, cy, gS * k);
+    const boxShot = keep(CUBE.x, 1000, gS);
+    const pts = [keep(L.gcx, L.gcy, gS),                                         // 0: the whole bare room
+      ish(INTERIOR_SHOTS[0]), ish(INTERIOR_SHOTS[1]), ish(INTERIOR_SHOTS[1]),    // 1–3: walnut wall, ceiling (the camera holds, looking up)
+      boxShot, boxShot,                                                          // 4–5: the camera holds on the box while it drops and opens
+      ish(INTERIOR_SHOTS[2])];                                                   // 6: the window — the curtains go up
     ORDER.forEach(n => {
       const [, x, y, w, h] = PIECES.find(p => p[0] === n);
-      const S = clamp(Math.min(vh * .62 / h, vw * .6 / w), gS, gS * 1.18);   // wide view: only a light push-in towards each piece       // a gentle close-up: the piece with plenty of room around it
+      const S = clamp(Math.min(vh * .62 / h, vw * .6 / w), gS, gS);   // the whole room always in view (no push-in)   // wide view: only a light push-in towards each piece       // a gentle close-up: the piece with plenty of room around it
       pts.push(keep(x + w / 2, y + h / 2, S));
     });
     pts.push(keep(L.gcx, L.gcy, gS));                                            // pull back: the whole room, every piece home
@@ -419,17 +434,31 @@
     PD = Math.max(1e-6, D); PV = PD / (PATH[1] - PATH[0] - RAMP);
     const at = i => PATH[0] + timeAt(knotD[i]);                                  // when the camera reaches shot i
     // each interior change plays out while the camera is looking at it (its middle ≈ the moment the camera arrives)
-    const [aw, ac, aw2] = [at(1), at(2), at(3)];
+    const [aw, ac] = [at(1), at(2)];
     MK.wall[0] = aw - 1.7; MK.wall[1] = aw + 1.1;
-    CEIL.reveal[0] = ac - 1.5; CEIL.reveal[1] = ac + 1.0; CEIL.led[0] = ac + .6; CEIL.led[1] = ac + 1.6;
+    const ah = at(3);                                                            // the camera stays on the ceiling until ah
+    CEIL.reveal[0] = ac - 1.2; CEIL.reveal[1] = ac + .9; CEIL.led[0] = Math.min(ac + .7, ah - 1.1); CEIL.led[1] = CEIL.led[0] + .8;
+    // the box: drops once the walls and the ceiling are done, as the camera settles on the middle of the floor
+    const f0 = Math.max(at(4) - .4, CEIL.led[1] + .2), f1 = f0 + 2.3;   // real gravity: keeps speeding up until it hits the floor
+    B.fall[0] = f0; B.fall[1] = f1;
+    B.hop[0] = f1 + .1; B.hop[1] = f1 + .46;                                     // one small rebound
+    B.shake[0] = f1; B.shake[1] = f1 + .6;                                       // camera nudge on impact
+    B.lid[0] = f1 + 1.1; B.lid[1] = f1 + 1.8;                                    // the lid lifts off…
+    B.walls[0] = f1 + 1.4;                                                       // …then the four walls fold down flat
+    MARKS[0] = B.walls[0] + .5; MARKS[1] = B.walls[0] + 1.5;                     // the dotted outlines appear as the box opens
+    // the curtains: once the box is open, the rail runs across the window and the curtains draw out from it
+    const aw2 = Math.max(at(6), B.walls[0] + 1.9);
     MK.beam[0] = aw2 - 1.6; MK.beam[1] = aw2 - .7; MK.curtains[0] = aw2 - 1.0; MK.curtains[1] = aw2 + 1.2;
     MK.settle[0] = aw2 + 1.2; MK.settle[1] = aw2 + 1.7;
-    MARKS[0] = aw2 + .9; MARKS[1] = aw2 + 1.9;
-    // each piece leaves the box so that it lands when the camera reaches its spot
-    let last = MK.curtains[1] - .6;
+    // chapter titles follow the new order
+    CHAPTERS.splice(0, CHAPTERS.length,
+      [0, 'The walls'], [ac - 1.5, 'The ceiling'], [f0, 'Special delivery'], [B.lid[0] - .2, 'Unboxing'], [MK.beam[0], 'The curtains'],
+      [MK.curtains[1] - .2, 'Every piece has its place'], [29.2, 'Coming together'], [32, 'Lighting'], [33.9, 'Lights on'], [35.4, 'Designed by Caza']);
+    // each piece leaves the box once the curtains are going up, and lands when the camera reaches its spot
+    let last = MK.curtains[0] - .1;
     ORDER.forEach((n, k) => {
       const p = pieces.find(o => o.n === n);
-      const arrive = at(k + 1 + INTERIOR_SHOTS.length);
+      const arrive = at(k + 7);                                                  // shots 7…: the pieces
       if (n === 'orchid') {                     // the orchid leaves the box once the coffee table is nearly down, and lands on it
         const ct = pieces.find(o => o.n === 'coffee-table');
         p.es = ct.es + ct.len * .6;
@@ -472,8 +501,19 @@
     const cx = clamp(lerp(cx1, scx, gz), chw, W - chw), cy = clamp(lerp(cy1, scy, gz), chh, H - chh);
     const sk = range(t, B.shake[0], B.shake[1]);
     const shake = sk > 0 && sk < 1 ? Math.sin(sk * Math.PI * 6) * Math.pow(1 - sk, 2.5) * Math.min(9, L.vw * .007) : 0;
-    const tx = L.vw / 2 - cx * S + shake * .6, ty = L.vh / 2 - cy * S + shake;
-    world.style.transform = `translate3d(${f2(tx)}px,${f2(ty)}px,0) scale(${S.toFixed(5)})`;
+    // ACTION-MOVIE CAMERA (kept subtle): the frame banks a little into fast pans, and punches in on the box impact
+    let roll = 0;
+    if (gz > 0 && SAMP.length) {
+      const a = shot(t - .12), b = shot(t + .12);
+      const vx = (b[0] - a[0]) * S / .24;                                         // pan speed on screen (px per timeline second)
+      roll = clamp(vx / L.vw * ROLL.k, -ROLL.max, ROLL.max) * gz;
+    }
+    const rr = Math.abs(roll) * Math.PI / 180;
+    const over = Math.cos(rr) + Math.max(L.vw / L.vh, L.vh / L.vw) * Math.sin(rr);   // zoom just enough to hide the corners
+    const pk = range(t, B.fall[1], B.fall[1] + PUNCH.len);
+    const punch = pk > 0 && pk < 1 ? 1 + PUNCH.amt * Math.min(1, pk * 7) * Math.pow(1 - pk, 2) : 1;
+    const Sx = S * over * punch;
+    world.style.transform = `translate3d(${f2(L.vw / 2 + shake * .6)}px,${f2(L.vh / 2 + shake)}px,0) rotate(${roll.toFixed(3)}deg) scale(${Sx.toFixed(5)}) translate3d(${f2(-cx)}px,${f2(-cy)}px,0)`;
 
     const fin = E.inOut(range(t, FINAL[0], FINAL[1]));
     pieces.forEach(p => {
@@ -516,6 +556,11 @@
       const re = E.inOut(rv);
       slats.style.clipPath = rv >= 1 ? 'none' : `inset(0 ${f2((1 - re) * 100)}% 0 0)`;
       slats.style.opacity = f2(E.out(clamp(rv * 3)));
+      // the two side panels: walnut slats sweep out from the centre panel towards the walls
+      const se = E.inOut(clamp(rv * 1.25 - .1));
+      sides[0].style.clipPath = se >= 1 ? 'none' : `inset(0 0 0 ${f2((1 - se) * 100)}%)`;
+      sides[1].style.clipPath = se >= 1 ? 'none' : `inset(0 ${f2((1 - se) * 100)}% 0 0)`;
+      sides[0].style.opacity = sides[1].style.opacity = f2(E.out(clamp(se * 3)));
       cove.style.opacity = f2(E.inOut(range(t, CEIL.led[0], CEIL.led[1])));
     }
     // chandelier: lowers on its cables, sways gently and settles; then the lights switch on (with a little flicker)
@@ -544,12 +589,13 @@
      them, so speed ramps gently between beats (no jumps), like speed-ramping in a film edit. */
   const BEATS = [
     [0,    0],
-    [0.6,  0.7],   // opening hold on the title
-    [2.5,  2.1],   // the box drops
-    [3.6,  1.4],   // impact + rebound
-    [5.2,  1.8],   // lid lifts, walls fold down
-    [11.6, 7.0],   // wood wall, ceiling, curtains, outlines
-    [29.2, 17.6],  // eleven pieces land, one continuous camera move
+    [0.6,  0.7],   // opening hold on the title (bare room)
+    [5.6,  5.3],   // the walnut wall, then the ceiling
+    [7.9,  2.4],   // the box drops
+    [9.0,  1.3],   // impact + rebound
+    [10.4, 1.6],   // lid lifts, walls fold down
+    [12.3, 2.1],   // the curtains go up
+    [29.2, 17.0],  // the pieces come out of the box and land, one continuous camera move
     [31.8, 2.8],   // the finished photograph fades in
     [34.8, 3.4],   // chandelier lowers, lights flicker on
     [38.6, 4.0],   // logo reveal
@@ -648,7 +694,7 @@
   const first = q('.hr__room');
   const ready = new Promise(res => { if (first.complete && first.naturalWidth) res(); else { first.addEventListener('load', res, { once: true }); first.addEventListener('error', res, { once: true }); } });
   ready.then(async () => {
-    const extra = ['metal.webp', 'wood-slats.webp', 'room-final.webp'].map(n => { const i = new Image(); i.src = DIR + n; return i; });
+    const extra = ['metal.webp', 'wood-slats.webp', 'room-final.webp?v=3'].map(n => { const i = new Image(); i.src = DIR + n; return i; });
     for (const img of [...root.querySelectorAll('img')].concat(extra)) { try { await img.decode(); } catch (_) { /* ignore */ } }
   });
 

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <script>/* lock the phone screen height (see style.css: --sv) */(function(){if(!matchMedia('(hover: none) and (pointer: coarse)').matches)return;var r=document.documentElement,w=0;function set(){if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--sv',(Math.min(innerHeight,r.clientHeight||innerHeight)/100)+'px');}set();addEventListener('resize',set);addEventListener('orientationchange',function(){setTimeout(function(){w=0;set();},250);});})();</script>
-<link rel="stylesheet" href="css/style.css?v=20261217b">
+<link rel="stylesheet" href="css/style.css?v=20261217p">
 <link rel="preload" as="image" href="assets/hero/portrait/hero-mobile.webp?v=2" media="(orientation: portrait) and (max-width: 1024px)" fetchpriority="high">
 </head>
 <body class="is-loading">
@@ -31,7 +31,7 @@
   <nav class="nav__links" aria-label="Main">
     <a href="#imagine">About</a>
     <a href="#services">Services</a>
-    <a href="#materials">Explore</a>
+    <a href="#materials">Materials</a>
     <a href="#transform">Gallery</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -43,7 +43,7 @@
   <div class="menu__links">
     <a href="#imagine"><b>01</b>About<i aria-hidden="true">→</i></a>
     <a href="#services"><b>02</b>Services<i aria-hidden="true">→</i></a>
-    <a href="#materials"><b>03</b>Explore<i aria-hidden="true">→</i></a>
+    <a href="#materials"><b>03</b>Materials<i aria-hidden="true">→</i></a>
     <a href="#transform"><b>04</b>Gallery<i aria-hidden="true">→</i></a>
     <a href="#contact"><b>05</b>Contact<i aria-hidden="true">→</i></a>
   </div>
@@ -59,7 +59,7 @@
 
 <!-- ============ 1. HERO : 40-second scroll-built room → brand reveal ============
      Photo-layer scene + timeline live in js/hero-scene.js (images in assets/hero/). Change the scroll length with --h. -->
-<section class="pin hero" data-pin="hero" style="--h:1300vh">
+<section class="pin hero" data-pin="hero" style="--h:2000vh">
   <div class="stage">
     <div class="h2" id="heroScene"></div>
   </div>
@@ -226,7 +226,7 @@
 <!-- ============ 6. CONTACT (cream card with the brown phone, form on the right) ============ -->
 <section class="contact" id="contact">
   <div class="ccard" data-reveal>
-    <div class="ccard__visual" aria-hidden="true"><div class="ccard__phonewrap"><img class="ccard__phone" src="assets/img/contact-phone-cord.png?v=20261217b" alt="" draggable="false"><span class="ccard__ring"><i></i><i></i><i></i></span></div><div class="ccard__wall"><svg class="ccard__waves" viewBox="0 0 1040 1210" preserveAspectRatio="none" aria-hidden="true"><g class="w w1"><path class="sh" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/><path class="ln" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/><path class="hl" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/></g><g class="w w2"><path class="sh" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/><path class="ln" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/><path class="hl" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/></g><g class="w w3"><path class="sh" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/><path class="ln" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/><path class="hl" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/></g></svg></div></div>
+    <div class="ccard__visual" aria-hidden="true"><div class="ccard__phonewrap"><img class="ccard__phone" src="assets/img/contact-phone-cord.png?v=20261217p" alt="" draggable="false"><span class="ccard__ring"><i></i><i></i><i></i></span></div><div class="ccard__wall"><svg class="ccard__waves" viewBox="0 0 1040 1210" preserveAspectRatio="none" aria-hidden="true"><g class="w w1"><path class="sh" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/><path class="ln" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/><path class="hl" d="M375.3 119.0A136.3 136.3 0 0 1 402.6 313.2"/></g><g class="w w2"><path class="sh" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/><path class="ln" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/><path class="hl" d="M399.1 85.9A178.5 178.5 0 0 1 434.9 340.2"/></g><g class="w w3"><path class="sh" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/><path class="ln" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/><path class="hl" d="M419.1 52.2A219.4 219.4 0 0 1 463.0 364.8"/></g></svg></div></div>
     <div class="ccard__body">
       <p class="ccard__eyebrow">Let's begin</p>
       <h2 class="ccard__title">Let's design your <em>space.</em></h2>
@@ -298,11 +298,11 @@
 </footer>
 
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="js/hero-portrait.js?v=20261217b"></script>
-<script src="js/hero-scene.js?v=20261217b"></script>
-<script src="js/main.js?v=20261217b"></script>
-<script src="js/about-bg.js?v=20261217b"></script>
-<script src="js/services-cf.js?v=20261217b"></script>
-<script src="js/gallery.js?v=20261217b"></script>
+<script src="js/hero-portrait.js?v=20261217p"></script>
+<script src="js/hero-scene.js?v=20261217p"></script>
+<script src="js/main.js?v=20261217p"></script>
+<script src="js/about-bg.js?v=20261217p"></script>
+<script src="js/services-cf.js?v=20261217p"></script>
+<script src="js/gallery.js?v=20261217p"></script>
 </body>
 </html>

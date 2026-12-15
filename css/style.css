@@ -1608,3 +1608,8 @@ html{scroll-behavior:auto}
   .footer--v2 .footer__brandcol{grid-column:1/-1;gap:1rem}
   .footer--v2 .footer__quote p{font-size:.95rem}
 }
+
+/* hero — ceiling side panels: walnut slats either side of the centre panel; blended onto the photo so the
+   track lights stay visible on top of the wood */
+.hr__side{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35)),url(../assets/hero/wood-slats.webp) 0 0/72px 150px repeat;
+  mix-blend-mode:hard-light;opacity:0}
