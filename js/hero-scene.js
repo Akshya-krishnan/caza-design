@@ -260,7 +260,8 @@
   let T = 0, Ts = 0, dirty = true, visible = true, lastCh = -1;
   const L = {};
   const layout = () => {
-    const vw = innerWidth, vh = innerHeight;
+    // size of the hero box itself (on phones it is the full screen height, address bar or not)
+    const vw = root.clientWidth || innerWidth, vh = root.clientHeight || innerHeight;
     L.vw = vw; L.vh = vh;
     L.cover = Math.max(vw / W, vh / H);
     L.contain = Math.min(vw / W, vh / H);
@@ -628,6 +629,15 @@
   });
   layout();
   render(0, 0);
+  // re-frame whenever the hero box really changes size (rotation, window resize) — not on every scroll
+  if ('ResizeObserver' in window) {
+    let rw = root.clientWidth, rh = root.clientHeight, rq = 0;
+    new ResizeObserver(() => {
+      if (root.clientWidth === rw && root.clientHeight === rh) return;
+      rw = root.clientWidth; rh = root.clientHeight;
+      cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { layout(); render(Ts, performance.now()); });
+    }).observe(root);
+  }
 
   const first = q('.hr__room');
   const ready = new Promise(res => { if (first.complete && first.naturalWidth) res(); else { first.addEventListener('load', res, { once: true }); first.addEventListener('error', res, { once: true }); } });

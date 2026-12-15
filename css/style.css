@@ -1310,3 +1310,17 @@ html{scroll-behavior:auto}
 .grain{display:none!important}
 /* About's slow ambient motions rest while the page is being scrolled, then carry on */
 .is-scrolling .ab-o__sprite,.is-scrolling .ab-sun,.is-scrolling .ab-leafsh,.is-scrolling .ab-glow{animation-play-state:paused}
+
+/* =========================================================
+   Hero on phones: always fills the whole screen
+   The phone's address bar shows/hides while scrolling, which changes the visible height. The hero is now
+   as tall as the LARGEST visible screen (100lvh), so no empty band ever appears above or below it; the
+   bottom controls are lifted by the address bar's height (100lvh - 100svh, which is 0 on desktops) so
+   they always stay in view.
+   ========================================================= */
+.hero{--ub:calc(100vh - 100vh)}
+@supports (height:100lvh){
+  .hero{--ub:calc(100lvh - 100svh)}
+  .hero .stage{height:100lvh}
+}
+.h2__hud,.h2__skip,.h2__hint,.h2__end,.h2__bar{translate:0 calc(-1 * var(--ub))}
