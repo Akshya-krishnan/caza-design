@@ -46,10 +46,11 @@
     ['armchair',     936,  875,  333, 315, 'armchair'],
     ['sofa',        1533,  913,  503, 479, 'sofa'],
     ['coffee-table',1075, 1052,  392, 289, 'coffee table'],
+    ['orchid',      1175,  870,  230, 262, 'orchid'],      // the potted orchid that stands on the coffee table (no outline mark)
   ];
   // the order the pieces come out of the box and find their place (back of the room first; rug + coffee table last,
   // once the box has gone, because they sit where the box stands)
-  const ORDER = ['rug', 'wall-art', 'tv-unit', 'tv', 'plant-1', 'floor-lamp', 'plant-2', 'sofa', 'armchair', 'side-table', 'coffee-table'];
+  const ORDER = ['rug', 'wall-art', 'tv-unit', 'tv', 'plant-1', 'floor-lamp', 'plant-2', 'sofa', 'armchair', 'side-table', 'coffee-table', 'orchid'];
 
   /* ---------- timeline (seconds) ---------- */
   const B = {
@@ -108,14 +109,14 @@
 
   /* ---------- markup ---------- */
   const N = PIECES.length;
-  const NO_SHADOW = ['rug', 'wall-art', 'tv', 'tv-unit'];
+  const NO_SHADOW = ['rug', 'wall-art', 'tv', 'tv-unit', 'orchid'];
   const pieceTag = ([n, x, y, w, h]) =>
     (NO_SHADOW.includes(n) ? '' : `<i class="hr__shadow" data-s="${n}" style="left:${x + w * .08}px;top:${y + h - Math.max(26, w * .07)}px;width:${w * .84}px;height:${Math.max(40, w * .14)}px"></i>`) +
     `<img class="hr__piece" data-p="${n}" src="${DIR}${n}.webp" alt="" draggable="false" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
   // the rug lies UNDER the box (it is unrolled first, from beneath it); everything else is drawn above
   const rugHTML = pieceTag(PIECES.find(p => p[0] === 'rug'));
   const pieceHTML = PIECES.filter(p => p[0] !== 'rug').map(pieceTag).join('');
-  const markHTML = PIECES.map(([n, x, y, w, h]) =>
+  const markHTML = PIECES.filter(p => p[0] !== 'orchid').map(([n, x, y, w, h]) =>
     `<img class="hr__mark" data-m="${n}" src="${DIR}mark-${n}.webp" alt="" draggable="false" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`
   ).join('');
   root.innerHTML = `
@@ -224,6 +225,7 @@
       i, n, x, y, w, h, el: q(`[data-p="${n}"]`), sh: q(`[data-s="${n}"]`), mk: q(`[data-m="${n}"]`),
       cx: x + w / 2, cy: y + h / 2,
       oy: y + h * .85,                                     // transform-origin point (50% 85%): it starts on the box floor
+      len: n === 'coffee-table' ? EMERGE_LEN * 1.5 : n === 'orchid' ? EMERGE_LEN * .8 : EMERGE_LEN,   // the coffee table comes in more slowly
       es: 99,                                              // set in buildShots()
       spin: (i % 2 ? 1 : -1) * (4 + (i * 5) % 6),
       mx: CUBE.x + ((i * 37) % 5 - 2) * 34,                // spread slightly across the opened box
@@ -428,7 +430,10 @@
     ORDER.forEach((n, k) => {
       const p = pieces.find(o => o.n === n);
       const arrive = at(k + 1 + INTERIOR_SHOTS.length);
-      p.es = Math.max(last + .45, arrive - EMERGE_LEN * .82);
+      if (n === 'orchid') {                     // the orchid leaves the box once the coffee table is nearly down, and lands on it
+        const ct = pieces.find(o => o.n === 'coffee-table');
+        p.es = ct.es + ct.len * .6;
+      } else p.es = Math.max(last + .45, arrive - p.len * .82);
       last = p.es;
     });
     B.out = [last + 1.0, last + 2.2];                                            // the box goes once the last piece is out
@@ -474,7 +479,7 @@
     pieces.forEach(p => {
       // 1) rises straight up out of the opened box (small, as if from deep inside), 2) glides on a gentle arc to its
       // outline, growing to full size, 3) sets down softly — its contact shadow appears and its outline fades
-      const ek = range(t, p.es, p.es + EMERGE_LEN);
+      const ek = range(t, p.es, p.es + p.len);
       if (p.n === 'rug') {
         // the floor rug spreads out flat from under the opened box until it covers its outline — it never leaves the floor
         // spreads out flat from under the box in a soft oval (wide, as the floor is seen in perspective) until it is all down
@@ -485,7 +490,7 @@
         if (m !== p.last) { p.el.style.webkitMaskImage = m; p.el.style.maskImage = m; p.last = m; p.el.style.transform = 'none'; }
         p.el.style.opacity = f2(range(ek, 0, .05));
         const mo = f2(1 - E.inOut(range(ek, .75, 1)));
-        if (mo !== p.mo) { p.mo = mo; p.mk.style.opacity = mo; }
+        if (mo !== p.mo) { p.mo = mo; if (p.mk) p.mk.style.opacity = mo; }
         return;
       }
       const rise = E.smooth(clamp(ek / .32)), go = E.smooth(clamp((ek - .2) / .8));
@@ -497,7 +502,7 @@
       if (p.sh) p.sh.style.opacity = f2(.85 * land * (1 - fin));
       if (p.sh) p.sh.style.transform = `scale(${f2(lerp(1.5, 1, land))})`;
       const mo = f2(1 - E.inOut(range(ek, .8, 1)));
-      if (mo !== p.mo) { p.mo = mo; p.mk.style.opacity = mo; }
+      if (mo !== p.mo) { p.mo = mo; if (p.mk) p.mk.style.opacity = mo; }
     });
     marksEl.style.opacity = f2(range(t, MARKS[0], MARKS[1]));
     marksEl.style.visibility = t > MARKS[0] && t < FINAL[1] ? 'visible' : 'hidden';

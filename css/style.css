@@ -1382,3 +1382,229 @@ html{scroll-behavior:auto}
    toolbar shrinks/grows while scrolling, which made the Explore cards (and other sections) resize and jump.
    An inline script in <head> sets --sv to 1% of the screen height in px, once (re-measured only when the
    width changes, i.e. on rotation). Desktops don't set it and keep the normal 1svh. */
+
+/* Footer: Playfair Display (the heading font) instead of Jost. A serif reads smaller than Jost at the
+   same size, so the text is a touch larger; the small uppercase labels keep wide letter-spacing. */
+.footer,.footer__brand p,.footer__col,.footer__col a,.footer__col span,.footer__row,.footer__top{font-family:var(--serif);font-style:normal}
+.footer__brand p{font-size:.98rem;line-height:1.75}
+.footer__col{font-size:.98rem}
+.footer__col h4{font:500 .74rem/1 var(--serif);letter-spacing:.24em}
+.footer__row{font-size:.72rem;letter-spacing:.14em}
+@media (max-width:900px){
+  .footer__brand p,.footer__col{font-size:.92rem}
+  .footer__row{font-size:.62rem;letter-spacing:.08em}
+}
+.footer{font-variant-numeric:lining-nums}                       /* even-height numbers in the phone number and year */
+.footer__arrow{font-family:var(--sans)}                          /* Playfair has no arrow glyph */
+
+/* =========================================================
+   Contact — redesign (matches the approved mock-up)
+   Solid cream card: textured plaster wall with the ringing handset on the left,
+   a calm cream form panel on the right. No glass, no glows.
+   ========================================================= */
+.contact{background:var(--ink2)}
+.contact::before,.contact::after{display:none}
+.ccard{background:#f3f0e8;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:26px;color:#2b1d14;
+  box-shadow:0 40px 90px -24px rgba(0,0,0,.6),0 0 0 1px rgba(243,240,232,.08)}
+.ccard::after{display:none}
+.ccard__body{background:#f3f0e8;backdrop-filter:none;-webkit-backdrop-filter:none;border-left:0;border-top:0;box-shadow:none}
+
+/* text */
+.ccard__eyebrow{font-size:.8rem;font-weight:500;letter-spacing:.34em;color:#6e6158;margin-bottom:.9rem}
+.ccard__title{font-weight:500;font-size:clamp(2.3rem,3.4vw,3.5rem);line-height:1.05;letter-spacing:-.005em;color:#2b1d14;margin-bottom:.8rem}
+.ccard__title em{color:#9a7458}
+.ccard__direct{font-size:1.12rem;font-weight:400;color:#2b1d14;gap:.4rem 1.1rem;margin-bottom:clamp(1.4rem,calc(var(--sv,1svh)*3.6),2.2rem)}
+.ccard__direct i{width:5px;height:5px;background:#bfae9c}
+.ccard__direct a:hover{color:#6e4a2a}
+
+/* form */
+.cform{gap:clamp(1rem,calc(var(--sv,1svh)*2.4),1.45rem) clamp(1.2rem,2.4vw,2rem)}
+.cform label>span,.cform legend{font-size:.98rem;font-weight:400;letter-spacing:0;color:#3b2a1e;margin-bottom:.55rem}
+.cform input:not([type=radio]),.cform textarea{padding:.9rem 1rem;font-size:1rem;color:#2b1d14;
+  background:#f8f6f1;border:1.5px solid #ddd0bf;border-radius:10px;
+  box-shadow:inset 0 2px 5px rgba(90,60,30,.07),0 1px 0 rgba(255,255,255,.9)}
+.cform input:focus,.cform textarea:focus{background:#fffdf9;border-color:#b08a5e;box-shadow:0 0 0 3px rgba(176,138,94,.16)}
+.cform textarea{resize:vertical;min-height:5.4rem;height:clamp(5.4rem,calc(var(--sv,1svh)*11),6.6rem)}
+.cform .chips{gap:.75rem}
+.cform .chips span{padding:.72em 1.3em;font-size:1rem;font-weight:400;color:#2b1d14;background:#f8f5ef;border:1.5px solid #ddd0bf;
+  box-shadow:0 1px 0 rgba(255,255,255,.9)}
+.cform .chips label:hover span{border-color:#b08a5e}
+.cform .chips input:checked+span{background:#4a2e1f;color:#fbf6ee;border-color:#a8845a;box-shadow:0 4px 10px -4px rgba(74,46,31,.5)}
+.cform__send{padding:1.05em 1.9em;border-radius:12px;letter-spacing:.18em;font-size:.95rem;color:#fbf3e6;
+  background:linear-gradient(180deg,#5b3b29,#3f281c);border:1.5px solid #b8935f;
+  box-shadow:0 12px 24px -10px rgba(63,40,28,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+.cform__send::before{display:none}
+.cform__send:hover{background:linear-gradient(180deg,#4d3122,#33200f)}
+
+/* desktop: the plaster-wall photograph fills the left column (the cord runs to the form's edge) */
+@media (min-width:901px){
+  .ccard__visual{padding:0;background:#d9cdbd url("../assets/img/contact-wall.webp?v=1") 30% 50%/cover no-repeat}
+  .ccard__phonewrap{display:none}
+  .ccard__sub{display:none}
+  .ccard__body{padding:clamp(2.2rem,calc(var(--sv,1svh)*6),4rem) clamp(2rem,4.4vw,4.2rem)}
+}
+@media (min-width:901px){
+  .ccard__visual{background-position:8% 50%}
+  .ccard{min-height:min(calc(calc(var(--sv,1svh)*100) - var(--nav-h) - 2.5rem),720px)}
+  .cform{gap:clamp(.8rem,calc(var(--sv,1svh)*1.9),1.3rem) clamp(1.2rem,2.4vw,2rem)}
+  .cform input:not([type=radio]){padding:.8rem 1rem}
+  .cform textarea{min-height:4.4rem;height:clamp(4.4rem,calc(var(--sv,1svh)*9),6rem)}
+  .ccard__body{padding-top:clamp(1.8rem,calc(var(--sv,1svh)*5),3.6rem);padding-bottom:clamp(1.8rem,calc(var(--sv,1svh)*5),3.6rem)}
+}
+/* contact redesign — phones/tablets keep compact sizes */
+@media (max-width:900px){
+  .ccard{border-radius:20px}
+  .ccard__visual{background:#ece6db}
+  .ccard__eyebrow{font-size:.68rem;margin-bottom:.5rem}
+  .ccard__title{font-size:clamp(1.8rem,7.6vw,2.5rem);margin-bottom:.5rem}
+  .ccard__direct{font-size:.95rem;gap:.25rem 1rem;margin-bottom:1.3rem}
+  .ccard__direct i{display:none}
+  .cform{gap:.9rem 1rem}
+  .cform label>span,.cform legend{font-size:.86rem;margin-bottom:.4rem}
+  .cform input:not([type=radio]),.cform textarea{padding:.78rem .9rem;font-size:16px}
+  .cform textarea{min-height:5.6rem;height:6rem}
+  .cform .chips{gap:.45rem}
+  .cform .chips span{padding:.58em 1em;font-size:.86rem}
+  .cform__send{font-size:.85rem}
+}
+/* contact: a shorter card — sized by its content, not by the screen height */
+@media (min-width:901px){
+  .ccard{min-height:0;max-width:1240px}
+  .ccard__body{padding:clamp(1.8rem,3.2vw,2.6rem) clamp(2rem,4vw,3.6rem)}
+  .ccard__eyebrow{margin-bottom:.6rem}
+  .ccard__title{font-size:clamp(2.1rem,3vw,3rem);margin-bottom:.55rem}
+  .ccard__direct{margin-bottom:1.3rem}
+  .cform{gap:.85rem clamp(1.2rem,2.2vw,1.8rem)}
+  .cform label>span,.cform legend{margin-bottom:.4rem}
+  .cform input:not([type=radio]){padding:.7rem .95rem}
+  .cform textarea{min-height:3.8rem;height:4.2rem}
+  .cform .chips span{padding:.6em 1.2em}
+  .cform__send{padding:.9em 1.7em}
+}
+
+/* =========================================================
+   Footer — v2 (compact, one row): logo · Menu · Contact · social icons,
+   a thin rule, then © and the legal links. Deep warm brown, small uppercase underlined links.
+   ========================================================= */
+.footer.footer--v2{padding:clamp(2.4rem,5vw,3.4rem) clamp(1.5rem,6vw,6rem) 1.6rem;border-top:0;
+  background:#43251b;box-shadow:none}
+.footer--v2 .footer__grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) auto;
+  align-items:start;gap:clamp(1.5rem,4vw,4rem);padding-bottom:clamp(2rem,4vw,2.8rem);border-bottom:1px solid rgba(232,214,196,.28)}
+.footer--v2 .footer__brand{display:inline-block;align-self:start}
+.footer--v2 .footer__logo{height:58px}
+.footer--v2 .footer__col{gap:.6rem;font-size:.72rem;color:#e6d6c6}
+.footer--v2 .footer__col h4{margin:0 0 .55rem;font:400 .86rem/1 var(--serif);letter-spacing:.02em;text-transform:none;color:#d9c4ae}
+.footer--v2 .footer__col a,.footer--v2 .footer__col span{font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#eadccd}
+.footer--v2 .footer__col a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;text-decoration-color:rgba(234,220,205,.55);
+  transition:color .3s,text-decoration-color .3s}
+.footer--v2 .footer__col a[href^="mailto"]{text-transform:none;letter-spacing:.03em;font-size:.8rem}
+.footer--v2 .footer__col a:hover{color:var(--brass2);text-decoration-color:currentColor}
+.footer--v2 .footer__social{justify-self:end;gap:.55rem;margin-top:0}
+.footer--v2 .footer__social a{width:38px;height:38px;background:transparent;border:1px solid rgba(234,220,205,.6);box-shadow:none;color:#f1e6da}
+.footer--v2 .footer__social svg{width:16px;height:16px}
+.footer--v2 .footer__social a:hover{background:#eadccd;border-color:#eadccd;color:#43251b}
+.footer--v2 .footer__row{padding-top:1.3rem;font-family:var(--serif);font-size:.76rem;letter-spacing:.02em;text-transform:none;color:#d9c4ae}
+.footer--v2 .footer__legal{display:flex;gap:clamp(1.5rem,5vw,4rem)}
+.footer--v2 .footer__legal a{color:#d9c4ae;transition:color .3s}
+.footer--v2 .footer__legal a:hover{color:var(--brass2)}
+@media (max-width:900px){
+  .footer.footer--v2{padding:2.4rem 1.25rem 1.3rem}
+  .footer--v2 .footer__grid{grid-template-columns:1fr 1fr;gap:1.8rem 1.25rem}
+  .footer--v2 .footer__brand{grid-column:1/-1}
+  .footer--v2 .footer__logo{height:48px}
+  .footer--v2 .footer__grid>.footer__col:nth-of-type(2){grid-column:auto;order:0}
+  .footer--v2 .footer__social{grid-column:1/-1;justify-self:start}
+  .footer--v2 .footer__row{flex-wrap:wrap;justify-content:space-between;text-align:left;font-size:.72rem;letter-spacing:.02em}
+}
+@media (max-width:380px){.footer--v2 .footer__row{flex-direction:column;align-items:flex-start}}
+
+/* =========================================================
+   Contact — animated sound waves beside the handset (desktop)
+   The wall photo (waves removed) sits in .ccard__wall, sized exactly like background-size:cover
+   at 8% 50%, so the SVG waves drawn in the photo's own pixel space line up with the earpiece.
+   ========================================================= */
+.ccard__wall{display:none}
+@media (min-width:901px){
+  .ccard__visual{container-type:size;background:#d9cdbd}
+  .ccard__wall{display:block;position:absolute;
+    --w:max(100cqw,calc(100cqh * 1040 / 1210));--h:max(100cqh,calc(100cqw * 1210 / 1040));
+    width:var(--w);height:var(--h);left:calc((100cqw - var(--w)) * .08);top:calc((100cqh - var(--h)) * .5);
+    background:url("../assets/img/contact-wall-clean.webp?v=1") center/100% 100% no-repeat}
+  .ccard__waves{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .ccard__waves path{fill:none;stroke-linecap:round}
+  .ccard__waves .sh{stroke:rgba(92,68,46,.28);stroke-width:6;transform:translate(2.5px,3px);filter:blur(2px)}
+  .ccard__waves .ln{stroke:#e9e2d6;stroke-width:5}
+  .ccard__waves .w{transform-box:view-box;transform-origin:293px 230px;opacity:.12;
+    animation:ccWave 2.6s cubic-bezier(.3,0,.3,1) infinite}
+  .ccard__waves .w2{animation-delay:.16s}
+  .ccard__waves .w3{animation-delay:.32s}
+}
+/* a ring: each wave lights up in turn, drifting outward a touch, then fades — twice, then a pause (like a phone ringing) */
+@keyframes ccWave{
+  0%  {opacity:.12;transform:scale(.96)}
+  10% {opacity:1;  transform:scale(1)}
+  24% {opacity:.18;transform:scale(1.035)}
+  32% {opacity:.12;transform:scale(.96)}
+  42% {opacity:1;  transform:scale(1)}
+  56% {opacity:.18;transform:scale(1.035)}
+  64%,100%{opacity:.12;transform:scale(.96)}
+}
+@media (prefers-reduced-motion:reduce){.ccard__waves .w{animation:none;opacity:1;transform:none}}
+@media (min-width:901px){
+  .ccard__waves .ln{stroke:#dcd3c6;stroke-width:4.6}
+  .ccard__waves .sh{stroke:rgba(84,62,42,.34);stroke-width:5.2;transform:translate(2px,2.6px);filter:blur(1.6px)}
+}
+@media (min-width:901px){
+  .ccard__waves .ln{stroke:#c9bfb0;stroke-width:4.8}
+  .ccard__waves .hl{stroke:rgba(248,244,236,.75);stroke-width:1.6;transform:translate(-.8px,-1px)}
+  .ccard__waves .sh{stroke:rgba(78,56,36,.42);stroke-width:5;transform:translate(2px,2.4px);filter:blur(1.4px)}
+}
+@media (min-width:901px){
+  .ccard__waves .hl{display:none}
+  .ccard__waves .ln{stroke:#ddd4c7;stroke-width:5.6}
+  .ccard__waves .sh{stroke:rgba(70,50,32,.5);stroke-width:5.6;transform:translate(1.8px,2.4px);filter:blur(1.3px)}
+  @keyframes ccWave{
+    0%  {opacity:.1;transform:scale(.96)}
+    10% {opacity:.92;transform:scale(1)}
+    24% {opacity:.16;transform:scale(1.035)}
+    32% {opacity:.1;transform:scale(.96)}
+    42% {opacity:.92;transform:scale(1)}
+    56% {opacity:.16;transform:scale(1.035)}
+    64%,100%{opacity:.1;transform:scale(.96)}
+  }
+}
+/* waves in relief, like the photo: a dark inner edge + a light outer edge, both translucent so they follow the wall's light */
+@media (min-width:901px){
+  .ccard__waves .sh{stroke:rgba(58,40,26,.42);stroke-width:4;transform:translate(-1.6px,-.6px);filter:blur(.6px)}
+  .ccard__waves .ln{stroke:rgba(255,251,243,.55);stroke-width:4.4;transform:translate(1.6px,.6px)}
+}
+/* waves: brown (the handset's colour) with a soft shadow cast on the wall */
+@media (min-width:901px){
+  .ccard__waves .ln{stroke:#8f5f40;stroke-width:5.4;transform:none}
+  .ccard__waves .hl{display:block;stroke:rgba(236,196,160,.45);stroke-width:1.4;transform:translate(-1px,-1.2px)}
+  .ccard__waves .sh{stroke:rgba(52,32,18,.55);stroke-width:6.5;transform:translate(5px,7px);filter:blur(4px)}
+}
+@media (min-width:901px){
+  .ccard__waves .ln{stroke:#7b4b31}
+  .ccard__waves .hl{stroke:rgba(214,160,120,.4)}
+  .ccard__waves .sh{stroke:rgba(45,26,14,.7);stroke-width:7;transform:translate(6px,8px);filter:blur(4.5px)}
+}
+/* footer: the site's own coffee-brown palette (was a reddish brown) — dark ink, brass headings, bone links */
+.footer.footer--v2{background:var(--ink);border-top:1px solid rgba(212,182,142,.16)}
+.footer--v2 .footer__grid{border-bottom-color:rgba(212,182,142,.2)}
+.footer--v2 .footer__col h4{color:var(--brass2)}
+.footer--v2 .footer__col a,.footer--v2 .footer__col span{color:rgba(241,232,218,.82)}
+.footer--v2 .footer__col a{text-decoration-color:rgba(212,182,142,.45)}
+.footer--v2 .footer__col a:hover{color:var(--brass2)}
+.footer--v2 .footer__social a{border-color:rgba(212,182,142,.45);color:var(--bone)}
+.footer--v2 .footer__social a:hover{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.footer--v2 .footer__row,.footer--v2 .footer__legal a{color:rgba(241,232,218,.62)}
+.footer--v2 .footer__legal a:hover{color:var(--brass2)}
+/* footer: a short design quote under the logo */
+.footer--v2 .footer__brandcol{display:flex;flex-direction:column;align-items:flex-start;gap:1.3rem;min-width:0}
+.footer--v2 .footer__quote{position:relative;margin:0;padding-left:1rem;max-width:21rem;border-left:1px solid rgba(212,182,142,.5)}
+.footer--v2 .footer__quote p{margin:0;font-family:var(--serif);font-style:normal;font-size:1.02rem;line-height:1.6;color:rgba(241,232,218,.78)}
+@media (max-width:900px){
+  .footer--v2 .footer__brandcol{grid-column:1/-1;gap:1rem}
+  .footer--v2 .footer__quote p{font-size:.95rem}
+}
