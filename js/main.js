@@ -490,7 +490,8 @@
     if (ready) return; ready = true;
     measure();
     if (savedY > 0) { scrollTo(0, Math.min(savedY, docH)); lastY = scrollY; }   // back to where the reader was before the refresh
-    if (window.Lenis) {                              // smooth scrolling on every desktop, even with OS animations turned off
+    // touch screens scroll natively (Lenis would only resize the page as the phone's toolbars move)
+    if (window.Lenis && !matchMedia('(hover: none) and (pointer: coarse)').matches) {                              // smooth scrolling on every desktop, even with OS animations turned off
       lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1.15, touchMultiplier: 1, smoothWheel: true, syncTouch: false });   // continuous glide that keeps up with the hand: smooth on wheels and trackpads; touch stays native
     }
     requestAnimationFrame(tick);

@@ -16,7 +16,19 @@
   MQ.addEventListener && MQ.addEventListener('change', () => location.reload());
 
   const section = root.closest('.hero');
-  if (section) { section.classList.add('hero--still'); section.style.setProperty('--h', '100svh'); }
+  const stage = section && section.querySelector('.stage');
+  // iPhone Safari: the toolbars shrink while scrolling and the screen height changes. The hero is locked to the
+  // height measured at load (in pixels, no viewport units), so the photo can never resize or appear to zoom.
+  // Only a real width change (rotation) re-measures it.
+  const lockH = () => {
+    const h = Math.round(window.innerHeight || document.documentElement.clientHeight);
+    if (section) { section.style.setProperty('--h', h + 'px'); section.style.height = h + 'px'; }
+    if (stage) stage.style.height = h + 'px';
+  };
+  if (section) section.classList.add('hero--still');
+  lockH();
+  let lockW = window.innerWidth;
+  addEventListener('resize', () => { if (window.innerWidth !== lockW) { lockW = window.innerWidth; lockH(); } });
 
   root.innerHTML = `
   <img class="hp__still" src="assets/hero/portrait/hero-mobile.webp?v=2" alt="" width="1752" height="2336" decoding="async" fetchpriority="high" draggable="false">
