@@ -97,7 +97,12 @@
 
   const init = () => { measure(); speed = BASE; offset = -(total / 2 - vw / 2) % total; place(); };
   let rT;
-  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { measure(); place(); }, 120); });
+  let gW = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === gW) return;                   // height-only change (mobile URL bar): nothing to re-measure
+    gW = innerWidth;
+    clearTimeout(rT); rT = setTimeout(() => { measure(); place(); }, 120);
+  });
   if (document.readyState === 'complete') init(); else addEventListener('load', init, { once: true });
   init();
 })();

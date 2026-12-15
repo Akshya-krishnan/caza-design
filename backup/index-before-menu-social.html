@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caza Design — Your Dedicated Interior Partner</title>
+<meta name="description" content="Caza Design is an interior design studio crafting residential and commercial spaces — from first sketch to final handover.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261215h">
+</head>
+<body class="is-loading">
+
+<!-- ============ START-UP FADE (no brand splash) ============ -->
+<div class="loader" aria-hidden="true"></div>
+
+<!-- ============ CHROME ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a href="#top" class="nav__brand" aria-label="Caza Design home">
+    <img src="assets/img/logo.png" alt="Caza Design">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#imagine">About</a>
+    <a href="#services">Services</a>
+    <a href="#materials">Explore</a>
+    <a href="#transform">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="Talk">Start a project</a>
+  <button type="button" class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <p class="menu__label">Menu</p>
+  <div class="menu__links">
+    <a href="#imagine"><b>01</b>About<i aria-hidden="true">→</i></a>
+    <a href="#services"><b>02</b>Services<i aria-hidden="true">→</i></a>
+    <a href="#materials"><b>03</b>Explore<i aria-hidden="true">→</i></a>
+    <a href="#transform"><b>04</b>Gallery<i aria-hidden="true">→</i></a>
+    <a href="#contact"><b>05</b>Contact<i aria-hidden="true">→</i></a>
+  </div>
+  <div class="menu__foot">
+    <a href="#contact" class="menu__cta">Start a project <i aria-hidden="true">→</i></a>
+    <!-- TODO: replace with Caza Design's real contact details -->
+    <p class="menu__contact"><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+000000000000">+00 0000 000 000</a></p>
+    <p class="menu__social"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></p>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ============ 1. HERO : 40-second scroll-built room → brand reveal ============
+     Photo-layer scene + timeline live in js/hero-scene.js (images in assets/hero/). Change the scroll length with --h. -->
+<section class="pin hero" data-pin="hero" style="--h:1900vh">
+  <div class="stage">
+    <div class="h2" id="heroScene"></div>
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section class="pin sketch" id="imagine" data-pin="sketch" style="--h:170vh">
+  <div class="stage split">
+    <div class="about-bg" aria-hidden="true">
+      <div class="about-bg__fit">
+        <img class="about-bg__img" src="assets/img/about-bg.png" alt="" width="1672" height="941" decoding="async">
+        <!-- living details: soft copies of the photo's own sunlight, and cut-outs of its lamps and leaves over a filled-in background.
+             At rest they reproduce the photo exactly; only the slow motion reveals them. -->
+        <div class="ab-sun"><img class="" src="assets/img/about/sun-wall.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-leafsh"><img class="" src="assets/img/about/leaf-shadow.webp" alt="" loading="lazy" decoding="async"></div>
+        <i class="ab-glow"></i>
+        <div class="ab-o ab-o--tree"><img class="ab-o__plate" src="assets/img/about/tree-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/tree.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-o ab-o--vine"><img class="ab-o__plate" src="assets/img/about/vine-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/vine.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-o ab-o--vase"><img class="ab-o__plate" src="assets/img/about/vase-leaves-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/vase-leaves.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-o ab-o--lampb"><img class="ab-o__plate" src="assets/img/about/lamp-b-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/lamp-b.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-o ab-o--lampa"><img class="ab-o__plate" src="assets/img/about/lamp-a-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/lamp-a.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="ab-o ab-o--fg"><img class="ab-o__plate" src="assets/img/about/fg-plant-plate.webp" alt="" loading="lazy" decoding="async"><img class="ab-o__sprite" src="assets/img/about/fg-plant.webp" alt="" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="split__text about">
+      <p class="about__eyebrow">About us</p>
+      <h2 class="title" data-split>Designing Spaces,<br><em>Elevating Lives</em></h2>
+      <p class="lede">We are passionate about creating beautiful, functional and inspiring spaces. With a perfect blend of creativity and craftsmanship, we turn your ideas into timeless interiors.</p>
+      <ul class="about__features">
+        <li><span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5.5h4v5.5"/></svg></span>Personalized<br>Designs</li>
+        <li><span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10l3.5 4.5L12 20 3.5 9z"/><path d="M3.5 9h17"/><path d="M9.5 4.5 8 9l4 11 4-11-1.5-4.5"/></svg></span>Premium<br>Quality</li>
+        <li><span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.5 6 8l3 1.2 2.6-1.6a2 2 0 0 1 2 0L21.5 12"/><path d="M2.5 11.5l5.3 5.3a1.4 1.4 0 0 0 2-2"/><path d="M9.8 14.8l1.5 1.5a1.4 1.4 0 0 0 2-2"/><path d="M13.3 14.3l.9.9a1.4 1.4 0 0 0 2-2l-3.7-3.7"/><path d="M16.2 13.2l.5.5a1.4 1.4 0 0 0 2-2l-.7-.7"/><path d="M21.5 12 18 8.5"/></svg></span>On-Time<br>Delivery</li>
+      </ul>
+      <a href="#services" class="about__btn">Know More <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SERVICES : before / after coverflow ============ -->
+<section class="services" id="services">
+  <div class="services__inner">
+    <div class="services__head">
+      <p class="eyebrow">What we do</p>
+      <h2 class="title" data-split>Crafting Spaces, <em>Creating Experiences</em></h2>
+    </div>
+    <div class="cf" data-cf aria-roledescription="carousel">
+      <div class="cf__stage">
+        <figure class="cf__card show-after" data-i="0" tabindex="-1" aria-label="Living room: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s1-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s1-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+        <figure class="cf__card show-after" data-i="1" tabindex="-1" aria-label="Office reception: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s2-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s2-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+        <figure class="cf__card show-after" data-i="2" tabindex="-1" aria-label="Kitchen: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s3-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s3-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+        <figure class="cf__card show-after" data-i="3" tabindex="-1" aria-label="Bedroom joinery: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s4-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s4-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+        <figure class="cf__card show-after" data-i="4" tabindex="-1" aria-label="Dining room: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s5-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s5-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+        <figure class="cf__card show-after" data-i="5" tabindex="-1" aria-label="Home office: newer and older">
+          <img class="cf__img cf__img--before" src="assets/img/services/s6-before.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="cf__img cf__img--after" src="assets/img/services/s6-after.webp" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="cf__ba" role="group" aria-label="Newer or older">
+            <button type="button" class="cf__btn on" data-state="after" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Newer</span></button>
+            <button type="button" class="cf__btn" data-state="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg><span>Older</span></button>
+          </div>
+        </figure>
+      </div>
+      <div class="cf__dots" role="tablist" aria-label="Choose a project"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. EXPLORE (materials) : stacked windows ============ -->
+<section class="pin materials" id="materials" data-pin="materials" style="--h:400vh">
+  <div class="stage">
+    <div class="materials__bg"><img src="assets/img/onyx.jpg" alt=""></div>
+    <div class="materials__info">
+      <p class="eyebrow">Materials</p>
+      <p class="materials__count"><span data-mat-i>01</span> / 05</p>
+      <h3 class="materials__name" data-mat-name>Calacatta Gold</h3>
+      <p class="materials__desc" data-mat-desc>Ivory marble with warm golden veining — calm, bright and quietly luxurious.</p>
+    </div>
+    <div class="stack" data-stack>
+      <article class="win" data-name="Calacatta Gold" data-desc="Ivory marble with warm golden veining — calm, bright and quietly luxurious.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/calacatta-gold</span></div>
+        <img src="assets/img/card1.jpg" alt="Living room with a Calacatta Gold marble feature wall">
+      </article>
+      <article class="win" data-name="Onice Avorio" data-desc="Translucent ivory onyx that glows under light — a statement wall in its own right.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/onice-avorio</span></div>
+        <img src="assets/img/card2.jpg" alt="Lounge with an ivory onyx wall and ring chandelier">
+      </article>
+      <article class="win" data-name="Emperador Dark" data-desc="Deep chocolate marble with fine white veins, paired with fluted timber and soft linen.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/emperador-dark</span></div>
+        <img src="assets/img/card3.jpg" alt="Living room with an Emperador Dark marble wall">
+      </article>
+      <article class="win" data-name="Nero Portoro" data-desc="Black marble struck with gold — dramatic, rare and made for evening light.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/nero-portoro</span></div>
+        <img src="assets/img/card4.jpg" alt="Living room with a black and gold Nero Portoro marble wall">
+      </article>
+      <article class="win" data-name="Marrone Imperiale" data-desc="A grounding brown stone that lets charcoal upholstery and brass details shine.">
+        <div class="win__bar"><i></i><i></i><i></i><span>caza.design/materials/marrone-imperiale</span></div>
+        <img src="assets/img/card5.jpg" alt="Lounge with a dark marble wall and charcoal sectional">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. GALLERY (curved auto-scrolling strip — js/gallery.js) ============ -->
+<section class="gal" id="transform">
+  <div class="gal__head">
+    <p class="eyebrow" data-reveal>Gallery</p>
+    <h2 class="title" data-split>Spaces we've brought <em>to life</em></h2>
+    <p class="lede" data-reveal>Homes, lounges and workspaces — each one planned, sourced and finished by our studio, down to the last detail.</p>
+  </div>
+  <div class="gal__strip" data-gallery>
+    <div class="gal__track">
+      <figure class="gal__card"><img src="assets/img/services/s1-after.webp" alt="Finished living room" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/card1.jpg" alt="Living room with a Calacatta Gold marble wall" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/services/s2-after.webp" alt="Finished interior" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/card2.jpg" alt="Lounge with a backlit onyx wall" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/services/s3-after.webp" alt="Finished interior" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/card3.jpg" alt="Living room with an Emperador Dark marble wall" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/services/s4-after.webp" alt="Finished interior" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/card4.jpg" alt="Living room with a black and gold marble wall" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/services/s5-after.webp" alt="Finished interior" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/card5.jpg" alt="Lounge with a dark marble wall" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="gal__card"><img src="assets/img/services/s6-after.webp" alt="Finished interior" loading="lazy" decoding="async" draggable="false"></figure>
+    </div>
+  </div>
+  <div class="gal__cta" data-reveal>
+    <a href="#contact" class="btn btn--solid">Start your project <i>→</i></a>
+  </div>
+</section>
+
+<!-- ============ 6. CONTACT (cream card with the brown phone, form on the right) ============ -->
+<section class="contact" id="contact">
+  <div class="ccard" data-reveal>
+    <div class="ccard__visual" aria-hidden="true"><div class="ccard__phonewrap"><img class="ccard__phone" src="assets/img/contact-phone-cord.png?v=20261215h" alt="" draggable="false"><span class="ccard__ring"><i></i><i></i><i></i></span></div></div>
+    <div class="ccard__body">
+      <p class="ccard__eyebrow">Let's begin</p>
+      <h2 class="ccard__title">Let's design your <em>space.</em></h2>
+      <p class="ccard__sub">Tell us a little about your project — we'll come back within one working day.</p>
+      <!-- TODO: replace with Caza Design's real contact details -->
+      <p class="ccard__direct"><a href="mailto:hello@example.com">hello@example.com</a><i aria-hidden="true"></i><a href="tel:+000000000000">+00 0000 000 000</a></p>
+      <!-- Front-end only: connect this form to your backend / form service in js/main.js (see "contact form") -->
+      <form class="form cform" novalidate>
+        <label><span>Your name</span><input name="name" required autocomplete="name"></label>
+        <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="form__full"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <fieldset class="form__full chips">
+          <legend>Project type</legend>
+          <label><input type="radio" name="type" value="Home" checked><span>Home</span></label>
+          <label><input type="radio" name="type" value="Office"><span>Office</span></label>
+          <label><input type="radio" name="type" value="Retail / Hospitality"><span>Retail / Hospitality</span></label>
+          <label><input type="radio" name="type" value="Single room"><span>Single room</span></label>
+        </fieldset>
+        <label class="form__full"><span>Tell us about the space</span><textarea name="message" rows="2"></textarea></label>
+        <div class="form__full cform__foot">
+          <p class="form__done" role="status" hidden>Thank you — we'll be in touch shortly.</p>
+          <button class="cform__send" type="submit">Send enquiry <i>→</i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <a href="#top" aria-label="Caza Design home"><img src="assets/img/logo.png" alt="Caza Design" class="footer__logo"></a>
+      <p>Interiors for homes, offices and hospitality — designed, sourced and delivered end to end.</p>
+    </div>
+    <nav class="footer__col" aria-label="Footer">
+      <h4>Explore</h4>
+      <a href="#imagine">About</a>
+      <a href="#services">Services</a>
+      <a href="#materials">Materials</a>
+      <a href="#transform">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- TODO: replace with Caza Design's real contact details (same as the contact section) -->
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="tel:+000000000000">+00 0000 000 000</a>
+      <span>Studio address goes here</span>
+    </div>
+    <div class="footer__col">
+      <h4>Follow</h4>
+      <!-- TODO: replace with Caza Design's real WhatsApp number and Instagram / Facebook page URLs -->
+      <div class="footer__social">
+        <a href="https://wa.me/000000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4.2 19.8l1.15-3.6A8.2 8.2 0 1 1 8.1 18.7z"/><path class="f" d="M9.1 8.5c.2-.45.55-.5.85-.5h.4c.2 0 .4.03.52.36l.6 1.45c.08.2.03.42-.1.58l-.42.5c-.1.12-.18.3-.05.5.42.72 1 1.3 1.72 1.72.2.12.38.06.5-.05l.5-.42c.16-.13.38-.18.58-.1l1.45.6c.33.12.36.32.36.52v.4c0 .3-.05.65-.5.85-.55.28-1.45.48-2.55-.02-1.6-.72-2.9-2.02-3.62-3.62-.5-1.1-.3-2 .03-2.55z"/></svg>
+        </a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="o" x="3.75" y="3.75" width="16.5" height="16.5" rx="4.6"/><circle class="o" cx="12" cy="12" r="3.9"/><circle class="f" cx="17.1" cy="6.9" r="1.05"/></svg>
+        </a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.6h2.55l.4-3h-2.95V8.5c0-.86.25-1.45 1.48-1.45h1.57V4.38A21 21 0 0 0 14.36 4.25c-2.3 0-3.86 1.4-3.86 3.97v2.18H7.9v3h2.6V21z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__row">
+    <p>© <span data-year></span> Caza Design. All rights reserved.</p>
+    <a href="#top" class="footer__top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="js/hero-scene.js?v=20261215h"></script>
+<script src="js/main.js?v=20261215h"></script>
+<script src="js/about-bg.js?v=20261215h"></script>
+<script src="js/services-cf.js?v=20261215h"></script>
+<script src="js/gallery.js?v=20261215h"></script>
+</body>
+</html>

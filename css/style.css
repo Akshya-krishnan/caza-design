@@ -1201,3 +1201,53 @@ html{scroll-behavior:auto}
   .cform__foot{flex-direction:row;justify-content:flex-end}
   .cform__send{width:auto}
 }
+
+/* =========================================================
+   Contact — ringing waves beside the handset's earpiece  ( ))) )
+   The wrapper is exactly the phone image's size, so the waves are pinned to the
+   earpiece in image percentages and scale with the phone on every screen.
+   Earpiece centre in contact-phone-cord.png (2000×890): x 195 (9.75%), y 150 (16.9%).
+   ========================================================= */
+.ccard__phonewrap{position:relative;flex:none;line-height:0}
+.ccard__ring{position:absolute;left:9.75%;top:16.9%;height:25%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.ccard__ring i{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;
+  border:solid transparent;border-width:clamp(1.5px,.32vw,2.5px);border-right-color:rgba(150,112,82,.7);
+  transform:translate(-50%,-50%) rotate(-8deg);opacity:0;animation:ccRing 2.4s cubic-bezier(.3,.6,.4,1) infinite}
+.ccard__ring i:nth-child(1){height:96%;animation-delay:0s}
+.ccard__ring i:nth-child(2){height:124%;animation-delay:.18s}
+.ccard__ring i:nth-child(3){height:152%;animation-delay:.36s}
+@keyframes ccRing{
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.9)}
+  14%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+  42%{opacity:.85}
+  60%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){
+  .ccard__ring i{animation:none;opacity:.8}
+}
+
+/* Footer — social icon buttons (WhatsApp, Instagram, Facebook): round glass buttons, gold on hover */
+.footer__social{display:flex;gap:.75rem;margin-top:.15rem}
+.footer__social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--bone);
+  border:1px solid rgba(212,182,142,.35);background:rgba(241,232,218,.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.footer__social a:hover,.footer__social a:focus-visible{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:translateY(-2px)}
+.footer__social a:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+.footer__social svg{width:20px;height:20px}
+.footer__social .o{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.footer__social .f{fill:currentColor}
+
+/* Mobile menu — same round social icon buttons as the footer, centred */
+.menu .menu__social{justify-content:center;gap:.9rem;margin-top:.2rem}
+.menu .menu__social a{width:44px;height:44px;font-size:0!important;letter-spacing:0!important;color:var(--bone)}
+
+/* In-page jump curtain (js/main.js "nav anchors"): a brief fade over long jumps */
+.jump-curtain{position:fixed;inset:0;z-index:68;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,#3a2b20,var(--ink) 75%);transition:opacity .38s cubic-bezier(.45,0,.2,1)}
+.jump-curtain.on{opacity:1;pointer-events:auto}
+
+/* Scroll performance: fewer stacked blurs to recompute while the page moves */
+.ccard__body{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,250,242,.36))}
+.ccard{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.nav::before{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
+.contact::before,.contact::after{will-change:transform;transform:translateZ(0)}
+@media (max-width:900px){.contact::before,.contact::after{filter:blur(28px)}}

@@ -524,8 +524,47 @@
   };
 
   /* ---------- scroll update (overlay) ---------- */
+  /* ---------- cinematic pacing: scroll progress → timeline seconds ----------
+     Scroll used to map evenly onto the 40 s timeline, so busy moments (the fall, the impact, the
+     chandelier) rushed by while quiet holds dragged. Each beat now gets its own share of the scroll —
+     [timeline second, scroll weight of the stretch that ENDS here] — and a smooth monotone curve joins
+     them, so speed ramps gently between beats (no jumps), like speed-ramping in a film edit. */
+  const BEATS = [
+    [0,    0],
+    [0.6,  0.8],   // opening hold on the title
+    [2.5,  2.4],   // the box drops — given room to fall
+    [3.6,  2.6],   // impact + rebound + camera nudge — slow-motion beat
+    [5.2,  2.4],   // lid lifts, walls fold down
+    [11.6, 7.4],   // wood wall, ceiling, curtains, outlines
+    [29.2, 17.5],  // eleven pieces land, one continuous camera move
+    [31.8, 2.8],   // the finished photograph fades in
+    [34.8, 4.2],   // chandelier lowers, lights flicker on — savoured
+    [40,   3.2],   // logo reveal + hold
+  ];
+  const timeWarp = (() => {
+    const n = BEATS.length, U = [0], Tt = BEATS.map(b => b[0]);
+    const tot = BEATS.reduce((s, b) => s + b[1], 0);
+    for (let i = 1; i < n; i++) U.push(U[i - 1] + BEATS[i][1] / tot);
+    U[n - 1] = 1;
+    // Fritsch–Carlson monotone cubic: smooth (C1) and never runs backwards
+    const d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) d.push((Tt[i + 1] - Tt[i]) / (U[i + 1] - U[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+      const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+      if (s > 9) { const k = 3 / Math.sqrt(s); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+    }
+    return u => {
+      u = clamp(u);
+      let i = 0; while (i < n - 2 && u > U[i + 1]) i++;
+      const hgt = U[i + 1] - U[i], s = (u - U[i]) / hgt, s2 = s * s, s3 = s2 * s;
+      return (2 * s3 - 3 * s2 + 1) * Tt[i] + (s3 - 2 * s2 + s) * hgt * m[i] + (-2 * s3 + 3 * s2) * Tt[i + 1] + (s3 - s2) * hgt * m[i + 1];
+    };
+  })();
+
   const update = p => {
-    const t = clamp(p) * DURATION;
+    const t = Math.min(DURATION, Math.max(0, timeWarp(p)));
     if (t !== T) dirty = true;
     T = t;
 
@@ -558,7 +597,7 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
   // the scene follows the scroll through a short time-based glide (frame-rate independent)
   let lastNow = 0;
-  const GLIDE = .2;
+  const GLIDE = .16;                        // how softly the scene trails the scroll (s); higher = silkier but laggier
   const frame = nowMs => {
     const dt = lastNow ? Math.min(.1, (nowMs - lastNow) / 1000) : .016; lastNow = nowMs;
     if (!visible || document.hidden) { Ts = T; return; }
@@ -567,11 +606,18 @@
     if (dirty || moving) { render(Ts, nowMs); dirty = false; }
   };
 
+  // Skip intro: play the rest of the intro as a smooth, self-running glide (box opens, pieces land,
+  // lights come on) and settle on the finished room with the Caza logo. Wheel/touch input is
+  // paused during the glide so it can't stutter; afterwards the visitor scrolls on when ready.
   skip.addEventListener('click', () => {
-    const next = document.getElementById('imagine');
-    if (!next) return;
-    const y = next.getBoundingClientRect().top + scrollY;
-    if (window.CazaScroll) window.CazaScroll.goTo(y); else scrollTo({ top: y, behavior: 'smooth' });
+    const S = window.CazaScroll;
+    if (!S) return;
+    const from = S.progressOf ? S.progressOf('hero') : 0;
+    const left = Math.max(0, 0.995 - from);                 // share of the intro still to play
+    const duration = Math.max(2.5, Math.min(9, left * 9));  // about 9s from the very start, shorter if already partway
+    const easeSine = t => -(Math.cos(Math.PI * t) - 1) / 2; // gentle start and landing, even pace in between
+    skip.style.pointerEvents = 'none';
+    S.toProgress('hero', 0.995, true, { duration, easing: easeSine, lock: true });
   });
   layout();
   render(0, 0);
@@ -583,5 +629,5 @@
     for (const img of [...root.querySelectorAll('img')].concat(extra)) { try { await img.decode(); } catch (_) { /* ignore */ } }
   });
 
-  window.CazaHero = { update, layout, frame, ready, assets: ['assets/img/logo-mark.png', 'assets/img/logo-text.png'] };
+  window.CazaHero = { update, layout, frame, ready, snap: () => { Ts = T; dirty = true; }, assets: ['assets/img/logo-mark.png', 'assets/img/logo-text.png'] };
 })();

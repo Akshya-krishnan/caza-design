@@ -130,19 +130,35 @@
     docH = document.documentElement.scrollHeight - vh;
   };
   let lenis = null;                                   // created once the loader finishes
-  const goTo = (y, smoothScroll = true) => {
-    // glide time grows gently with distance; eased in and out so jumps start and land softly
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // fallback tween for when Lenis isn't running (touch devices): a timed, eased window scroll
+  let tweenId = 0;
+  const tweenScroll = (y, duration, easing) => {
+    const id = ++tweenId, y0 = scrollY, t0 = performance.now();
+    const stepT = now => {
+      if (id !== tweenId) return;
+      const k = Math.min(1, (now - t0) / (duration * 1000));
+      scrollTo(0, y0 + (y - y0) * easing(k));
+      if (k < 1) requestAnimationFrame(stepT);
+    };
+    requestAnimationFrame(stepT);
+  };
+  // opts (optional): { duration (seconds), easing, lock } - used by the hero's skip-intro autoplay
+  const goTo = (y, smoothScroll = true, opts = {}) => {
+    // default glide time grows gently with distance; eased in and out so jumps start and land softly
     const dist = Math.abs(y - scrollY) / Math.max(1, vh);
-    const duration = Math.min(2.2, 0.9 + dist * 0.12);
-    const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    if (lenis) lenis.scrollTo(y, { immediate: !smoothScroll, duration, easing: easeInOut, force: true });
+    const duration = opts.duration || Math.min(2.2, 0.9 + dist * 0.12);
+    const easing = opts.easing || easeInOut;
+    if (lenis) lenis.scrollTo(y, { immediate: !smoothScroll, duration, easing, lock: !!opts.lock, force: true });
+    else if (smoothScroll && opts.duration) tweenScroll(y, duration, easing);
     else scrollTo({ top: y, behavior: smoothScroll ? 'smooth' : 'auto' });
   };
-  const scrollToProgress = (key, p, smoothScroll = true) => {
+  const scrollToProgress = (key, p, smoothScroll = true, opts) => {
     const o = pinBy(key);
-    goTo(o.top + clamp(p) * (o.h - vh), smoothScroll);
+    goTo(o.top + clamp(p) * (o.h - vh), smoothScroll, opts);
   };
-  window.CazaScroll = { goTo, toProgress: scrollToProgress };
+  const progressOf = key => { const o = pinBy(key); return o ? clamp((scrollY - o.top) / Math.max(1, o.h - vh)) : 0; };
+  window.CazaScroll = { goTo, toProgress: scrollToProgress, progressOf };
 
   /* ---------- 1. HERO ---------- */
   // scene + 40s timeline are defined in js/hero-scene.js
@@ -193,7 +209,7 @@
     const n = mt.wins.length, m = mobile();
     const slot = 0.92 / n;                          // scroll share per card
     const j = clamp((p - 0.04) / slot, 0, n);
-    const gone = Math.min(n, Math.floor(j) + clamp((j % 1) / 0.85));   // fly takes 85% of a slot, then a short rest
+    const gone = Math.min(n, Math.floor(j) + smooth(clamp((j % 1) / 0.94)));   // fly takes 94% of a slot (eased), barely any dead scroll
     const step = m ? 12 : 26;                       // offset between stacked cards (kept tight)
     mt.wins.forEach((w, i) => {
       const local = (((gone - i) % n) + n) % n;    // 0–1: this card is flying off; 1–n: waiting, moving forward
@@ -325,13 +341,40 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }, true);   // capture: close (and unpause scrolling) before the link scrolls
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
 
-  /* nav anchors */
+  /* nav anchors
+     Short hops glide. Long jumps (e.g. "Start a project" → Contact) use a quick fade "curtain":
+     fade to the page colour, jump instantly, fade back in, so visitors only see where they land,
+     never the sections (and their scroll animations) rushing past in between. */
+  const curtain = document.createElement('div');
+  curtain.className = 'jump-curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(curtain);
+  let jumping = false;
+  const FADE = 380;                                    // ms, keep in step with .jump-curtain in the CSS
+  const curtainJump = y => {
+    if (jumping) return;
+    jumping = true;
+    curtain.classList.add('on');
+    setTimeout(() => {
+      goTo(y, false);                                  // instant jump while the screen is covered
+      pins.forEach(o => { o.sp = -1; });               // pinned sections snap to their new state, no catch-up animation
+      requestAnimationFrame(() => {
+        if (window.CazaHero && window.CazaHero.snap) window.CazaHero.snap();   // hero lands on its new frame, no visible rewind
+        requestAnimationFrame(() => {
+          curtain.classList.remove('on');
+          setTimeout(() => { jumping = false; }, FADE);
+        });
+      });
+    }, FADE);
+  };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href').slice(1);
     const t = id === 'top' ? document.body : document.getElementById(id);
     if (!t) return;
     e.preventDefault();
-    goTo(id === 'top' ? 0 : t.getBoundingClientRect().top + scrollY);
+    const y = id === 'top' ? 0 : t.getBoundingClientRect().top + scrollY;
+    if (Math.abs(y - scrollY) > vh * 1.5 && !reduced) curtainJump(y);
+    else goTo(y);
   }));
 
   /* contact form — front-end only.
@@ -368,7 +411,7 @@
     measure();
     if (savedY > 0) { scrollTo(0, Math.min(savedY, docH)); lastY = scrollY; }   // back to where the reader was before the refresh
     if (window.Lenis) {                              // smooth scrolling on every desktop, even with OS animations turned off
-      lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 1, touchMultiplier: 1.2, smoothWheel: true, syncTouch: false });   // continuous glide: smooth on wheels and trackpads; touch stays native
+      lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 0.85, touchMultiplier: 1, smoothWheel: true, syncTouch: false });   // continuous glide that keeps up with the hand: smooth on wheels and trackpads; touch stays native
     }
     requestAnimationFrame(tick);
     loader.classList.add('done');
@@ -389,6 +432,12 @@
 
   /* re-measure on resize / late font load */
   let rT;
-  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(measure, 120); });
+  let mW = innerWidth, mH = innerHeight;
+  addEventListener('resize', () => {
+    const touch = matchMedia('(hover: none)').matches;
+    if (touch && innerWidth === mW && Math.abs(innerHeight - mH) < 160) return;   // just the mobile URL bar moving
+    mW = innerWidth; mH = innerHeight;
+    clearTimeout(rT); rT = setTimeout(measure, 120);
+  });
   document.fonts && document.fonts.ready.then(() => ready && measure());
 })();
