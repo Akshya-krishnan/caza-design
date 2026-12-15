@@ -1251,3 +1251,62 @@ html{scroll-behavior:auto}
 .nav::before{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .contact::before,.contact::after{will-change:transform;transform:translateZ(0)}
 @media (max-width:900px){.contact::before,.contact::after{filter:blur(28px)}}
+
+/* ---- About entrance, quicker: the room is already there as the hero hands over (no empty screen),
+        and the text settles in under a second instead of ~2.6 s ---- */
+.sketch .about-bg{opacity:.35;transform:scale(1.03);transition:opacity .7s ease,transform 1.4s var(--ease)}
+.sketch.in .about-bg{opacity:1;transform:none}
+.about__eyebrow{transition:opacity .6s var(--ease) .05s,transform .6s var(--ease) .05s}
+.about__eyebrow::before{transition:transform .7s var(--ease) .1s}
+.about .title .wi{transition-duration:.8s;transition-delay:calc(.1s + var(--i) * 45ms)}
+.about .lede,.about__features li,.about__btn{transform:translateY(16px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.about .lede{transition-delay:.3s}
+.about__features li:nth-child(1){transition-delay:.42s}
+.about__features li:nth-child(2){transition-delay:.5s}
+.about__features li:nth-child(3){transition-delay:.58s}
+.about__btn{transition:opacity .7s var(--ease) .66s,transform .8s var(--ease) .66s,background .4s}
+.about__features li:nth-child(1) .about__icon{transition-delay:.45s}
+.about__features li:nth-child(2) .about__icon{transition-delay:.53s}
+.about__features li:nth-child(3) .about__icon{transition-delay:.61s}
+.about__features li+li{transition:opacity .7s var(--ease),transform .8s var(--ease),border-color .8s ease}
+@media (prefers-reduced-motion:reduce){.sketch .about-bg,.about__eyebrow,.about .lede,.about__features li,.about__btn,.about__icon{transition:none;opacity:1;transform:none}}
+
+/* =========================================================
+   Scroll performance — Services, Explore, Gallery, Contact
+   Live mirror reflections (-webkit-box-reflect) and backdrop blurs on MOVING cards are redrawn
+   every frame, which made scrolling stutter. They are replaced with look-alike static effects:
+   a soft floor glow under the strip/stack, solid glass-tinted bars, and each moving card on its
+   own GPU layer.
+   ========================================================= */
+.win,.gal__card{-webkit-box-reflect:none!important}
+.gal__card{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stack::after{content:"";position:absolute;left:6%;right:6%;top:100%;height:18%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(241,232,218,.08),transparent 72%)}
+.win__bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(44,33,26,.94)}
+/* the before/after pill only blurs on the centre card (hidden ones no longer cost anything) */
+.cf__ba{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(43,32,25,.62)}
+.cf__card.is-center .cf__ba{backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.gal__cta .btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Explore background photo: blurred once, kept still, not re-filtered while scrolling */
+.materials__bg img{will-change:auto;transform:scale(1.25) translateZ(0)}
+/* contact glow orbs: smaller blur radius, same look */
+.contact::before,.contact::after{filter:blur(32px)}
+
+/* ---- No shivering: the film grain stays still (its 5-per-second jumps read as the page trembling on the
+        flat dark sections), and the extra GPU layers added for speed are dropped again — layers that are
+        snapped to pixels differently from the rest of the page wobble by a pixel while scrolling ---- */
+.grain{animation:none!important;will-change:auto;transform:none;opacity:.05}
+.gal__card{will-change:auto}
+.contact::before,.contact::after{will-change:auto;transform:none}
+.materials__bg img{transform:scale(1.25)}
+
+/* ---- Jank fixes (measured): the gallery strip and the About background were the slowest parts to draw ---- */
+/* gallery: cards in motion get a lighter shadow (a large blur on 18 moving 3D cards is redrawn every frame) */
+.gal__card{box-shadow:0 14px 24px -14px rgba(0,0,0,.6),0 0 0 1px rgba(212,182,142,.18)}
+/* About: the warm light no longer blends with the photo underneath (blending re-paints the whole room every frame) */
+.ab-glow{mix-blend-mode:normal;background:radial-gradient(closest-side,rgba(255,222,170,.45),rgba(255,214,160,.16) 55%,transparent)}
+
+/* the film grain covered the whole page as an extra layer that had to be composited every frame — removed */
+.grain{display:none!important}
+/* About's slow ambient motions rest while the page is being scrolled, then carry on */
+.is-scrolling .ab-o__sprite,.is-scrolling .ab-sun,.is-scrolling .ab-leafsh,.is-scrolling .ab-glow{animation-play-state:paused}

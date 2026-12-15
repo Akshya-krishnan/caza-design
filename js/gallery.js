@@ -45,6 +45,9 @@
       // wrap each card into [-step, total - step) so the strip never runs out
       const x = ((i * step + offset) % total + total) % total - step;
       const n = Math.max(-1.25, Math.min(1.25, (x + cw / 2 - half) / half));   // -1 left edge … 1 right edge
+      const off = x < -step * 1.2 || x > vw + step * 0.2;          // fully off screen: hide it, skip the update
+      if (off !== cards[i]._off) { cards[i]._off = off; cards[i].style.visibility = off ? 'hidden' : ''; }
+      if (off) continue;
       const a = Math.abs(n);
       cards[i].style.transform =
         `translate3d(${x.toFixed(1)}px,0,${(a * a * DEPTH).toFixed(1)}px) rotateY(${(-n * CURVE).toFixed(2)}deg)`;
@@ -81,12 +84,15 @@
   const tick = now => {
     const dt = Math.min(64, now - last); last = now;
     const k = dt / 16.67;
-    speed += ((slow ? BASE * 0.22 : BASE) - speed) * 0.06;
+    const pageScroll = window.CazaScrolling && !dragging;          // the page is moving: let the strip rest so scrolling stays smooth
+    speed += ((pageScroll ? 0 : slow ? BASE * 0.22 : BASE) - speed) * (pageScroll ? 0.25 : 0.06);
+    if (pageScroll && speed < 0.01) speed = 0;
+    const before = offset;
     if (!dragging) {
       if (Math.abs(fling) > 0.05) { offset += fling * k; fling *= Math.pow(0.93, k); }   // momentum after a swipe
       if (!reduced) offset -= speed * k;
     }
-    place();
+    if (offset !== before || dragging) place();                  // nothing moved: no redraw
     if (visible) requestAnimationFrame(tick);
   };
 

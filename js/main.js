@@ -113,7 +113,7 @@
   /* reveal on view */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+  }, { rootMargin: '0px 0px 8% 0px', threshold: 0 });   // fire just before a section enters, so it is already alive when it arrives
   $$('.pin:not(.hero), .contact, .gal, [data-reveal], .contact [data-split]').forEach(el => io.observe(el));
 
   /* ---------------------------------------------------------
@@ -289,7 +289,7 @@
      Global chrome: progress, nav
      --------------------------------------------------------- */
   const bar = $('.progress span'), nav = $('.nav');
-  let lastY = scrollY, vel = 0, docH = 1;
+  let lastY = scrollY, vel = 0, docH = 1, navRun = 0, scrollIdleAt = 0;
 
 
   /* ---------------------------------------------------------
@@ -317,8 +317,20 @@
     bar.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
 
     const dy = y - lastY;
+    if (Math.abs(dy) > 0.3) {
+      scrollIdleAt = now + 160;
+      if (!window.CazaScrolling) { window.CazaScrolling = true; document.documentElement.classList.add('is-scrolling'); }
+    } else if (window.CazaScrolling && now > scrollIdleAt) {
+      window.CazaScrolling = false; document.documentElement.classList.remove('is-scrolling');
+    }
     vel = lerp(vel, dy, 0.1);
-    if (Math.abs(dy) > 4) nav.classList.toggle('hide', dy > 0 && y > vh * 0.6);
+    // navbar: hide only after a clear run downward, show only after a clear run upward —
+    // tiny back-and-forth wobbles (trackpads, the end of a glide) no longer make it flicker in and out
+    if (dy && Math.sign(dy) !== Math.sign(navRun)) navRun = 0;
+    navRun += dy;
+    if (y < vh * 0.6) nav.classList.remove('hide');
+    else if (navRun > 80) nav.classList.add('hide');
+    else if (navRun < -60) nav.classList.remove('hide');
     nav.classList.toggle('scrolled', y > 40);
     lastY = y;
 
@@ -411,7 +423,7 @@
     measure();
     if (savedY > 0) { scrollTo(0, Math.min(savedY, docH)); lastY = scrollY; }   // back to where the reader was before the refresh
     if (window.Lenis) {                              // smooth scrolling on every desktop, even with OS animations turned off
-      lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 0.85, touchMultiplier: 1, smoothWheel: true, syncTouch: false });   // continuous glide that keeps up with the hand: smooth on wheels and trackpads; touch stays native
+      lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1.15, touchMultiplier: 1, smoothWheel: true, syncTouch: false });   // continuous glide that keeps up with the hand: smooth on wheels and trackpads; touch stays native
     }
     requestAnimationFrame(tick);
     loader.classList.add('done');

@@ -351,6 +351,7 @@
      timed to the camera: each one comes out of the box so that it touches down as the camera arrives at its spot.
      Built per screen size in layout(). */
   const PATH = [4.9, 29.6];                 // camera travel (seconds); the room view blends in/out around it (ROOM_CAM)
+  const SHOT_EVEN = 0.8;                    // 0 = time by distance only; higher = every shot gets more equal time
   const RAMP = 1.2;                         // ease-in / ease-out at the two ends of the journey
   const INTERIOR_SHOTS = [[760, 760, 1.25], [1360, 330, 1.3], [1360, 720, 1.2]];   // [centre x, centre y, zoom × room view]
   let SAMP = [], PV = 1, PD = 1;
@@ -403,6 +404,11 @@
       const c = C[k], q = C[k - 1], S = Math.exp((c[2] + q[2]) / 2);
       step[k] = Math.hypot(c[0] - q[0], c[1] - q[1]) * S / vw + .7 * Math.abs(c[2] - q[2]);
     }
+    // every shot also gets an equal share of time, not only its travel distance: pieces standing close
+    // together (sofa, armchair, side table, coffee table) no longer rush in one after another.
+    // The share is spread evenly along each move, so the camera still glides without stops.
+    const avg = step.reduce((a, b) => a + b, 0) / (n - 1);
+    for (let k = 1; k < n; k++) step[k] += avg * SHOT_EVEN;
     SAMP = []; let D = 0;
     for (let k = 0; k < n; k++) { if (k) D += step[k]; SAMP.push([D, C[k][0], C[k][1], C[k][2]]); }
     const knotD = knotI.map(k => SAMP[k][0]);
@@ -531,16 +537,17 @@
      them, so speed ramps gently between beats (no jumps), like speed-ramping in a film edit. */
   const BEATS = [
     [0,    0],
-    [0.6,  0.8],   // opening hold on the title
-    [2.5,  2.4],   // the box drops — given room to fall
-    [3.6,  2.6],   // impact + rebound + camera nudge — slow-motion beat
-    [5.2,  2.4],   // lid lifts, walls fold down
-    [11.6, 7.4],   // wood wall, ceiling, curtains, outlines
-    [29.2, 17.5],  // eleven pieces land, one continuous camera move
+    [0.6,  0.7],   // opening hold on the title
+    [2.5,  2.1],   // the box drops
+    [3.6,  1.4],   // impact + rebound
+    [5.2,  1.8],   // lid lifts, walls fold down
+    [11.6, 7.0],   // wood wall, ceiling, curtains, outlines
+    [29.2, 17.6],  // eleven pieces land, one continuous camera move
     [31.8, 2.8],   // the finished photograph fades in
-    [34.8, 4.2],   // chandelier lowers, lights flicker on — savoured
-    [40,   3.2],   // logo reveal + hold
-  ];
+    [34.8, 3.4],   // chandelier lowers, lights flicker on
+    [38.6, 4.0],   // logo reveal
+    [40,   0.5],   // tiny hold, then the page moves straight on (no dead scroll)
+  ];   // weights keep every stretch within ~±12% of the same speed, so nothing rushes or drags
   const timeWarp = (() => {
     const n = BEATS.length, U = [0], Tt = BEATS.map(b => b[0]);
     const tot = BEATS.reduce((s, b) => s + b[1], 0);
@@ -597,7 +604,7 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
   // the scene follows the scroll through a short time-based glide (frame-rate independent)
   let lastNow = 0;
-  const GLIDE = .16;                        // how softly the scene trails the scroll (s); higher = silkier but laggier
+  const GLIDE = .32;                        // blends the separate wheel steps into one steady motion (s): no speed pulses per notch
   const frame = nowMs => {
     const dt = lastNow ? Math.min(.1, (nowMs - lastNow) / 1000) : .016; lastNow = nowMs;
     if (!visible || document.hidden) { Ts = T; return; }
