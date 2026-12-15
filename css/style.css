@@ -1355,3 +1355,22 @@ html{scroll-behavior:auto}
 .win{box-shadow:0 2px 6px rgba(0,0,0,.2),0 22px 40px -12px rgba(0,0,0,.55),0 0 0 1px rgba(201,184,165,.16)}
 /* measured: the stack animates smoothest WITHOUT separate GPU layers per card (3 slow frames instead of 33) */
 .win,.stack.is-live .win{will-change:auto}
+
+/* =========================================================
+   Explore on phones: not pinned — swipe (or tap) the card stack
+   ========================================================= */
+.materials__dots{display:none}
+.materials.is-swipe .stack{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.materials.is-swipe .stack:active{cursor:grabbing}
+.materials.is-swipe .win img{pointer-events:none;-webkit-user-drag:none}
+.materials.is-swipe .materials__dots{position:absolute;z-index:4;left:0;right:0;bottom:max(1.1rem,env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;gap:.55rem;pointer-events:none}
+.materials.is-swipe .materials__dots::before{content:"Swipe";margin-right:.5rem;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,232,218,.55)}
+.materials__dots i{width:6px;height:6px;border-radius:50%;background:rgba(242,232,218,.28);transition:background .4s,transform .4s}
+.materials__dots i.on{background:#d4b68e;transform:scale(1.35)}
+
+/* No zoom while scrolling: the About room photo used to start slightly enlarged and shrink back as it
+   scrolled in right after the hero (on phones it looked like the hero image zooming). Fade only now. */
+.sketch .about-bg,.sketch.in .about-bg{transform:none!important}
+.sketch .about-bg{transition:opacity .7s ease}
+.hero--still,.hero--still .stage,.hero--still .h2,.hp__still{transform:none!important;transition:none!important;animation:none!important}

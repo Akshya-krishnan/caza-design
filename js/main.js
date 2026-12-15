@@ -123,6 +123,7 @@
   const pinBy = k => pins.find(x => x.key === k);
   const measure = () => {
     vh = innerHeight; vw = innerWidth;
+    if (typeof swSetMode === 'function') swSetMode();
     pins.forEach(o => { o.top = o.el.getBoundingClientRect().top + scrollY; o.h = o.el.offsetHeight; });
     Object.values(seqs).forEach(s => s.resize());
     window.CazaHero && window.CazaHero.layout();
@@ -203,31 +204,27 @@
     wins: $$('.win'), stack: $('[data-stack]'), live: null, bg: $('.materials__bg img'), info: $('.materials__info'),
     i: $('[data-mat-i]'), name: $('[data-mat-name]'), desc: $('[data-mat-desc]'),
   };
-  // Looping stack: as you scroll, the front card flies off and comes back in at the back,
-  // so the stack never empties. One full loop over the section ends with card 1 on top again.
-  const updMaterials = p => {
+  // Looping stack: the front card flies off and comes back in at the back, so the stack never empties.
+  // Desktop: driven by scrolling through the pinned section. Phones: the section is not pinned — the cards
+  // are swiped (or tapped) instead, and the page scrolls straight past.
+  const drawStack = gone => {
     const n = mt.wins.length, m = mobile();
-    // the cards get their own GPU layers only while they are actually flying (a parked stack costs nothing while you scroll past)
-    const live = p > 0.001 && p < 0.999;
-    if (live !== mt.live) { mt.live = live; mt.stack && mt.stack.classList.toggle('is-live', live); }
-    const slot = 0.92 / n;                          // scroll share per card
-    const j = clamp((p - 0.04) / slot, 0, n);
-    const gone = Math.min(n, Math.floor(j) + smooth(clamp((j % 1) / 0.94)));   // fly takes 94% of a slot (eased), barely any dead scroll
     const step = m ? 12 : 26;                       // offset between stacked cards (kept tight)
+    const dir = sw.on ? -1 : 1;                     // phones: the card leaves the way the finger swipes (left)
     mt.wins.forEach((w, i) => {
       const local = (((gone - i) % n) + n) % n;    // 0–1: this card is flying off; 1–n: waiting, moving forward
       const flying = local < 1;
       const fly = flying ? ease(local) : 0;
       const depth = flying ? 0 : n - local;
-      const x = -depth * step + fly * (m ? 90 : 60) * vw / 100;
-      const y = -depth * step * 0.9 - fly * vh * 0.45;
+      const x = -depth * step + dir * fly * (m ? 90 : 60) * vw / 100;
+      const y = -depth * step * 0.9 - fly * (m ? vh * 0.12 : vh * 0.45);
       const sc = 1 - depth * 0.035;
       const fade = depth > n - 2 ? clamp(n - 1 - depth) : 1;   // the card re-entering at the back fades in
       w.style.zIndex = String(100 - Math.round(depth * 10));
-      w.style.transform = `translate(${x}px,${y}px) rotate(${fly * 16}deg) scale(${sc})`;
+      w.style.transform = `translate(${x}px,${y}px) rotate(${dir * fly * 16}deg) scale(${sc})`;
       w.style.opacity = (1 - fly * fly) * fade;
     });
-    const idx = Math.floor(gone + 0.5) % n;
+    const idx = ((Math.floor(gone + 0.5) % n) + n) % n;
     if (mt._idx !== idx) {
       const first = mt._idx === undefined;
       mt._idx = idx;
@@ -238,8 +235,76 @@
         mt.info.classList.remove('swap');
       };
       if (first) apply(); else { mt.info.classList.add('swap'); clearTimeout(mt._t); mt._t = setTimeout(apply, 260); }
+      if (mt.dots) mt.dots.forEach((d, k) => d.classList.toggle('on', k === idx));
     }
   };
+  const updMaterials = p => {
+    if (sw.on) return;                              // phones: the cards follow the finger, not the scroll
+    const n = mt.wins.length;
+    const slot = 0.92 / n;                          // scroll share per card
+    const j = clamp((p - 0.04) / slot, 0, n);
+    drawStack(Math.min(n, Math.floor(j) + smooth(clamp((j % 1) / 0.94))));   // fly takes 94% of a slot (eased)
+  };
+
+  /* phones: swipe the stack (left = next card, right = previous), or tap it for the next card */
+  const sw = { on: false, cur: 0, target: 0, raf: 0, last: 0, drag: null };
+  const swSection = $('#materials');
+  const swAnimate = now => {
+    const dt = Math.min(64, now - (sw.last || now)); sw.last = now;
+    sw.cur += (sw.target - sw.cur) * (1 - Math.exp(-dt / 140));
+    if (Math.abs(sw.target - sw.cur) < 0.001) sw.cur = sw.target;
+    drawStack(sw.cur);
+    sw.raf = sw.cur !== sw.target ? requestAnimationFrame(swAnimate) : 0;
+  };
+  const swGo = t => { sw.target = t; if (!sw.raf) { sw.last = 0; sw.raf = requestAnimationFrame(swAnimate); } };
+  const swSetMode = () => {
+    const on = mobile();
+    if (on === sw.on) return;
+    sw.on = on;
+    if (swSection) {
+      swSection.style.setProperty('--h', on ? '100svh' : '300vh');
+      swSection.classList.toggle('is-swipe', on);
+    }
+    if (on) { sw.cur = sw.target = Math.round(sw.cur); drawStack(sw.cur); }
+  };
+  if (mt.stack) {
+    // progress dots (phones)
+    const dotsEl = document.createElement('div');
+    dotsEl.className = 'materials__dots'; dotsEl.setAttribute('aria-hidden', 'true');
+    dotsEl.innerHTML = mt.wins.map(() => '<i></i>').join('');
+    mt.stack.insertAdjacentElement('afterend', dotsEl);
+    mt.dots = [...dotsEl.children];
+    mt.dots[0] && mt.dots[0].classList.add('on');
+    const W = () => mt.stack.offsetWidth || 300;
+    mt.stack.addEventListener('pointerdown', e => {
+      if (!sw.on || e.button > 0) return;
+      sw.drag = { x: e.clientX, y: e.clientY, base: Math.round(sw.target), decided: e.pointerType === 'mouse', moved: false, id: e.pointerId };
+      if (sw.drag.decided) mt.stack.setPointerCapture(e.pointerId);
+    });
+    mt.stack.addEventListener('pointermove', e => {
+      const d = sw.drag; if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.decided) {                              // a vertical swipe stays a page scroll
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { sw.drag = null; return; }
+        d.decided = true; mt.stack.setPointerCapture(e.pointerId);
+      }
+      d.moved = d.moved || Math.abs(dx) > 6;
+      const k = clamp(-dx / (W() * 0.8), -1, 1);
+      sw.cur = sw.target = d.base + k;
+      cancelAnimationFrame(sw.raf); sw.raf = 0;
+      drawStack(sw.cur);
+    });
+    const swEnd = () => {
+      const d = sw.drag; if (!d) return; sw.drag = null;
+      const k = sw.cur - d.base;
+      if (!d.moved) swGo(d.base + 1);               // tap: next card
+      else swGo(d.base + (k > 0.18 ? 1 : k < -0.18 ? -1 : 0));
+    };
+    mt.stack.addEventListener('pointerup', swEnd);
+    mt.stack.addEventListener('pointercancel', () => { if (sw.drag) { const b = sw.drag.base; sw.drag = null; swGo(b); } });
+  }
+  swSetMode();
 
   /* ---------- 6. PALETTE ---------- */
   const MOODS = [
