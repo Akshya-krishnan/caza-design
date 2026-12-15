@@ -19,6 +19,7 @@
   const W = 2720, H = 1530;                 // source image size (all layers share it)
   const root = document.getElementById('heroScene');
   if (!root) return;
+  if (window.CazaHeroPortrait) return;       // phones/tablets held upright use js/hero-portrait.js instead
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
