@@ -200,13 +200,16 @@
 
   /* ---------- 5. MATERIALS ---------- */
   const mt = {
-    wins: $$('.win'), bg: $('.materials__bg img'), info: $('.materials__info'),
+    wins: $$('.win'), stack: $('[data-stack]'), live: null, bg: $('.materials__bg img'), info: $('.materials__info'),
     i: $('[data-mat-i]'), name: $('[data-mat-name]'), desc: $('[data-mat-desc]'),
   };
   // Looping stack: as you scroll, the front card flies off and comes back in at the back,
   // so the stack never empties. One full loop over the section ends with card 1 on top again.
   const updMaterials = p => {
     const n = mt.wins.length, m = mobile();
+    // the cards get their own GPU layers only while they are actually flying (a parked stack costs nothing while you scroll past)
+    const live = p > 0.001 && p < 0.999;
+    if (live !== mt.live) { mt.live = live; mt.stack && mt.stack.classList.toggle('is-live', live); }
     const slot = 0.92 / n;                          // scroll share per card
     const j = clamp((p - 0.04) / slot, 0, n);
     const gone = Math.min(n, Math.floor(j) + smooth(clamp((j % 1) / 0.94)));   // fly takes 94% of a slot (eased), barely any dead scroll
