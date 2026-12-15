@@ -224,7 +224,8 @@
       w.style.transform = `translate(${x}px,${y}px) rotate(${dir * fly * 16}deg) scale(${sc})`;
       w.style.opacity = (1 - fly * fly) * fade;
     });
-    const idx = ((Math.floor(gone + 0.5) % n) + n) % n;
+    const settled = sw.on ? Math.round(sw.target) : Math.floor(gone + 0.5);   // phones: the card the swipe will land on
+    const idx = ((settled % n) + n) % n;
     if (mt._idx !== idx) {
       const first = mt._idx === undefined;
       mt._idx = idx;
@@ -278,7 +279,7 @@
     const W = () => mt.stack.offsetWidth || 300;
     mt.stack.addEventListener('pointerdown', e => {
       if (!sw.on || e.button > 0) return;
-      sw.drag = { x: e.clientX, y: e.clientY, base: Math.round(sw.target), decided: e.pointerType === 'mouse', moved: false, id: e.pointerId };
+      sw.drag = { x: e.clientX, y: e.clientY, start: sw.cur, decided: e.pointerType === 'mouse', moved: false, id: e.pointerId };
       if (sw.drag.decided) mt.stack.setPointerCapture(e.pointerId);
     });
     mt.stack.addEventListener('pointermove', e => {
@@ -291,18 +292,20 @@
       }
       d.moved = d.moved || Math.abs(dx) > 6;
       const k = clamp(-dx / (W() * 0.8), -1, 1);
-      sw.cur = sw.target = d.base + k;
+      sw.cur = d.start + k;
       cancelAnimationFrame(sw.raf); sw.raf = 0;
       drawStack(sw.cur);
     });
     const swEnd = () => {
       const d = sw.drag; if (!d) return; sw.drag = null;
-      const k = sw.cur - d.base;
-      if (!d.moved) swGo(d.base + 1);               // tap: next card
-      else swGo(d.base + (k > 0.18 ? 1 : k < -0.18 ? -1 : 0));
+      const k = sw.cur - d.start;
+      if (!d.moved) swGo(Math.round(sw.target) + 1);                       // tap: next card
+      else swGo(k > 0.18 ? Math.ceil(sw.cur - 1e-4) : k < -0.18 ? Math.floor(sw.cur + 1e-4) : Math.round(sw.cur));
     };
     mt.stack.addEventListener('pointerup', swEnd);
-    mt.stack.addEventListener('pointercancel', () => { if (sw.drag) { const b = sw.drag.base; sw.drag = null; swGo(b); } });
+    mt.stack.addEventListener('pointercancel', () => { if (sw.drag) { sw.drag = null; swGo(Math.round(sw.cur)); } });
+    // 3) once a swipe is clearly sideways, the page must not wobble up and down with it
+    mt.stack.addEventListener('touchmove', e => { if (sw.on && sw.drag && sw.drag.decided) e.preventDefault(); }, { passive: false });
   }
   swSetMode();
 

@@ -1374,3 +1374,6 @@ html{scroll-behavior:auto}
 .sketch .about-bg,.sketch.in .about-bg{transform:none!important}
 .sketch .about-bg{transition:opacity .7s ease}
 .hero--still,.hero--still .stage,.hero--still .h2,.hp__still{transform:none!important;transition:none!important;animation:none!important}
+/* phones (swipe mode): each card on its own GPU layer — phone GPUs move layers far more smoothly than they repaint
+   five shadowed cards every frame (desktop measured the other way round, so this is phones only) */
+.materials.is-swipe .win{will-change:transform}
