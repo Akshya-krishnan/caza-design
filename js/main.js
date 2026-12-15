@@ -263,7 +263,7 @@
     if (on === sw.on) return;
     sw.on = on;
     if (swSection) {
-      swSection.style.setProperty('--h', on ? '100svh' : '300vh');
+      swSection.style.setProperty('--h', on ? 'calc(var(--sv,1svh)*100)' : '300vh');
       swSection.classList.toggle('is-swipe', on);
     }
     if (on) { sw.cur = sw.target = Math.round(sw.cur); drawStack(sw.cur); }
